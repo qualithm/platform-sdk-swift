@@ -18,7 +18,7 @@ public struct BillingSummarySlaCredit: Sendable, Codable, Hashable {
     }
     /** The month the SLA was missed, as YYYY-MM */
     public var month: String
-    /** The credit off the next renewal */
+    /** The credit off the next renewal, with any earlier SLA credit it was combined with */
     public var amount: Money
     /** `applied` once the credit is on the subscription; `awaiting_approval` while staff review it */
     public var state: State
