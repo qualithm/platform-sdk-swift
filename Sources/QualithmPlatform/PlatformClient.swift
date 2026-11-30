@@ -24,7 +24,7 @@ public struct PlatformClient: Sendable {
   /// Creates a client.
   ///
   /// - Parameters:
-  ///   - token: An API token (`qmt_…`). Defaults to `QUALITHM_API_TOKEN`.
+  ///   - token: An API token (`qm_tok_…`). Defaults to `QUALITHM_API_TOKEN`.
   ///   - baseURL: The API's base URL. Defaults to `QUALITHM_API_URL`, else the production API.
   ///   - environment: Where the defaults are read from.
   ///   - requestBuilderFactory: The transport. Defaults to `URLSession`.
