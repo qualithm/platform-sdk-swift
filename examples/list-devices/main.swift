@@ -1,6 +1,6 @@
 // List the devices in the token's team.
 //
-//   QUALITHM_API_TOKEN=qmt_... swift run list-devices
+//   QUALITHM_API_TOKEN=qm_tok_... swift run list-devices
 
 import Foundation
 import QualithmPlatform

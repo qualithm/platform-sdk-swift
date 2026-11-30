@@ -10,7 +10,7 @@ struct PlatformClientTests {
   func json(_ value: String) -> Data { Data(value.utf8) }
 
   func client(
-    token: String? = "qmt_test", baseURL: String? = nil, environment: [String: String] = [:]
+    token: String? = "qm_tok_test", baseURL: String? = nil, environment: [String: String] = [:]
   )
     throws -> PlatformClient
   {
@@ -38,14 +38,14 @@ struct PlatformClientTests {
         || request.url?.absoluteString.caseInsensitiveCompare("\(devices)?cursor=c1&limit=10")
           == .orderedSame
     )
-    #expect(request.value(forHTTPHeaderField: "Authorization") == "Bearer qmt_test")
+    #expect(request.value(forHTTPHeaderField: "Authorization") == "Bearer qm_tok_test")
   }
 
   @Test func readsTheTokenAndBaseURLFromTheEnvironment() async throws {
     let platform = try client(
       token: nil,
       environment: [
-        "QUALITHM_API_TOKEN": "qmt_env", "QUALITHM_API_URL": "https://api.dev.qualithm.com/",
+        "QUALITHM_API_TOKEN": "qm_tok_env", "QUALITHM_API_URL": "https://api.dev.qualithm.com/",
       ])
     stubSession.respond(StubAnswer(body: json(#"{"status":"ok"}"#)))
 
@@ -53,20 +53,20 @@ struct PlatformClientTests {
 
     let request = try #require(stubSession.requests.first)
     #expect(request.url?.absoluteString == "https://api.dev.qualithm.com/healthz")
-    #expect(request.value(forHTTPHeaderField: "Authorization") == "Bearer qmt_env")
+    #expect(request.value(forHTTPHeaderField: "Authorization") == "Bearer qm_tok_env")
   }
 
   @Test func prefersArgumentsOverTheEnvironment() async throws {
     let platform = try client(
-      token: "qmt_arg", baseURL: "http://localhost:3000",
-      environment: ["QUALITHM_API_TOKEN": "qmt_env", "QUALITHM_API_URL": "https://example.com"])
+      token: "qm_tok_arg", baseURL: "http://localhost:3000",
+      environment: ["QUALITHM_API_TOKEN": "qm_tok_env", "QUALITHM_API_URL": "https://example.com"])
     stubSession.respond(StubAnswer(body: json(#"{"status":"ok"}"#)))
 
     _ = try await platform.call { try await HealthAPI.getHealthz(apiConfiguration: $0) }
 
     let request = try #require(stubSession.requests.first)
     #expect(request.url?.absoluteString == "http://localhost:3000/healthz")
-    #expect(request.value(forHTTPHeaderField: "Authorization") == "Bearer qmt_arg")
+    #expect(request.value(forHTTPHeaderField: "Authorization") == "Bearer qm_tok_arg")
   }
 
   @Test func refusesToStartWithoutAToken() {
