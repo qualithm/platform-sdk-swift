@@ -70,7 +70,7 @@ open class InvitesAPI {
     /**
      Invite email addresses to the team
      - POST /v1/teams/{teamId}/invites
-     - Each address gets an invite whose link expires after 7 days; only the account with that email can accept it. The team may send a limited number of invite emails per hour.
+     - Each address gets an invite whose link expires after 7 days; only the account with that email can accept it. The team, and the inviting account across all its teams, may each send a limited number of invite emails per hour.
      - Bearer Token:
        - type: http
        - name: apiToken
