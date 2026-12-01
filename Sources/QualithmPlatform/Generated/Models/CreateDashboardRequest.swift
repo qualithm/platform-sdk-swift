@@ -11,10 +11,11 @@ import Foundation
 public struct CreateDashboardRequest: Sendable, Codable, Hashable {
 
     public static let scopeIdRule = StringRule(minLength: nil, maxLength: nil, pattern: "^(?:scp_(?:defraa|sgsina|usnyca)_|scp_|spc_)[0-9A-HJKMNP-TV-Z]{26}$")
+    public static let payloadRule = ArrayRule(minItems: nil, maxItems: 100, uniqueItems: false)
     public var name: String
     /** A scope ID: `scp_<zone>_…`; also accepts the legacy `spc_…` */
     public var scopeId: String?
-    /** The widgets; null or absent for none */
+    /** The widgets; null or absent for none. At most 64 KiB once serialised */
     public var payload: [DashboardWidget]?
 
     public init(name: String, scopeId: String? = nil, payload: [DashboardWidget]? = nil) {
