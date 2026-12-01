@@ -27,6 +27,7 @@ public struct Capability: Sendable, Codable, Hashable {
     public var deviceId: String
     public var key: String
     public var type: ModelType
+    /** The device's settings for the capability. A sensor's `metric` is 1 to 64 ASCII letters, digits, `_`, `.` or `-`. */
     public var config: [String: JSONValue?]
     public var name: String?
     public var tags: [String]

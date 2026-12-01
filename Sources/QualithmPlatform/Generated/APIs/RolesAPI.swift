@@ -13,7 +13,7 @@ open class RolesAPI {
     /**
      List the teams the caller belongs to and their role in each
      
-     - parameter limit: (query) Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     - parameter limit: (query) Items per page, 1 to 100. Default 50. (optional)
      - parameter cursor: (query) A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: ListRolesResponse
@@ -30,7 +30,7 @@ open class RolesAPI {
        - type: http
        - name: apiToken
      - responseHeaders: [Request-Id(String), RateLimit(String), RateLimit-Policy(String)]
-     - parameter limit: (query) Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     - parameter limit: (query) Items per page, 1 to 100. Default 50. (optional)
      - parameter cursor: (query) A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<ListRolesResponse> 

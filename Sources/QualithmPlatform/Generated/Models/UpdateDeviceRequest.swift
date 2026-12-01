@@ -11,6 +11,7 @@ import Foundation
 public struct UpdateDeviceRequest: Sendable, Codable, Hashable {
 
     public static let scopeIdRule = StringRule(minLength: nil, maxLength: nil, pattern: "^(?:scp_(?:defraa|sgsina|usnyca)_|scp_|spc_)[0-9A-HJKMNP-TV-Z]{26}$")
+    /** Unique among the live devices of the scope it ends up in; an empty name is refused */
     public var name: String?
     /** A scope in the device's zone; a device stays in the zone it was claimed in */
     public var scopeId: String?
