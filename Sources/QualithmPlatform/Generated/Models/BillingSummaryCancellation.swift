@@ -11,10 +11,10 @@ import Foundation
 /** Set when the paid plan is cancelled at the end of its period */
 public struct BillingSummaryCancellation: Sendable, Codable, Hashable {
 
-    /** ISO 8601 time the plan ends and the team moves to free */
-    public var endsAt: String?
+    /** UTC time, RFC 3339 */
+    public var endsAt: Date?
 
-    public init(endsAt: String?) {
+    public init(endsAt: Date?) {
         self.endsAt = endsAt
     }
 
