@@ -11,7 +11,7 @@ import Foundation
 open class RolesAPI {
 
     /**
-     List the teams the caller belongs to and their role in each
+     List the teams the caller belongs to and their role in each; a token sees only its own
      
      - parameter limit: (query) Items per page, 1 to 100. Default 50. (optional)
      - parameter cursor: (query) A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
@@ -23,7 +23,7 @@ open class RolesAPI {
     }
 
     /**
-     List the teams the caller belongs to and their role in each
+     List the teams the caller belongs to and their role in each; a token sees only its own
      - GET /v1/account/memberships
      - Newest team first, by the team's `createdAt` then the membership `id`.
      - Bearer Token:
