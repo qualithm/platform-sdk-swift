@@ -162,7 +162,7 @@ open class ScopesAPI {
      - parameter teamId: (path) The team the request acts on 
      - parameter scopeId: (path) A scope ID: &#x60;scp_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;spc_…&#x60; 
      - parameter tag: (query) Only devices carrying this tag, matched case-insensitively (optional)
-     - parameter limit: (query) Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     - parameter limit: (query) Items per page, 1 to 100. Default 50. (optional)
      - parameter cursor: (query) A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: ListScopeDevicesResponse
@@ -182,7 +182,7 @@ open class ScopesAPI {
      - parameter teamId: (path) The team the request acts on 
      - parameter scopeId: (path) A scope ID: &#x60;scp_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;spc_…&#x60; 
      - parameter tag: (query) Only devices carrying this tag, matched case-insensitively (optional)
-     - parameter limit: (query) Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     - parameter limit: (query) Items per page, 1 to 100. Default 50. (optional)
      - parameter cursor: (query) A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<ListScopeDevicesResponse> 
@@ -232,7 +232,7 @@ open class ScopesAPI {
      - parameter teamId: (path) The team the request acts on 
      - parameter zone: (query) Only the scopes in this zone (optional)
      - parameter parentId: (query) Only the scopes directly under this one (optional)
-     - parameter limit: (query) Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     - parameter limit: (query) Items per page, 1 to 100. Default 50. (optional)
      - parameter cursor: (query) A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: ListScopesResponse
@@ -252,7 +252,7 @@ open class ScopesAPI {
      - parameter teamId: (path) The team the request acts on 
      - parameter zone: (query) Only the scopes in this zone (optional)
      - parameter parentId: (query) Only the scopes directly under this one (optional)
-     - parameter limit: (query) Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     - parameter limit: (query) Items per page, 1 to 100. Default 50. (optional)
      - parameter cursor: (query) A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<ListScopesResponse> 

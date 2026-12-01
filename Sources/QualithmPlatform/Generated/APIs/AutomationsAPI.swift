@@ -260,7 +260,7 @@ open class AutomationsAPI {
      
      - parameter teamId: (path) The team the request acts on 
      - parameter automationId: (path) An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60; 
-     - parameter limit: (query) Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     - parameter limit: (query) Items per page, 1 to 100. Default 50. (optional)
      - parameter cursor: (query) A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: ListAutomationRunsResponse
@@ -279,7 +279,7 @@ open class AutomationsAPI {
      - responseHeaders: [Request-Id(String), RateLimit(String), RateLimit-Policy(String)]
      - parameter teamId: (path) The team the request acts on 
      - parameter automationId: (path) An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60; 
-     - parameter limit: (query) Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     - parameter limit: (query) Items per page, 1 to 100. Default 50. (optional)
      - parameter cursor: (query) A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<ListAutomationRunsResponse> 
@@ -360,7 +360,7 @@ open class AutomationsAPI {
      List the team's automations
      
      - parameter teamId: (path) The team the request acts on 
-     - parameter limit: (query) Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     - parameter limit: (query) Items per page, 1 to 100. Default 50. (optional)
      - parameter cursor: (query) A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: ListAutomationsResponse
@@ -378,7 +378,7 @@ open class AutomationsAPI {
        - name: apiToken
      - responseHeaders: [Request-Id(String), RateLimit(String), RateLimit-Policy(String)]
      - parameter teamId: (path) The team the request acts on 
-     - parameter limit: (query) Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     - parameter limit: (query) Items per page, 1 to 100. Default 50. (optional)
      - parameter cursor: (query) A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<ListAutomationsResponse> 
@@ -569,6 +569,9 @@ open class AutomationsAPI {
     /**
      Trigger a webhook automation
      - POST /v1/automations/trigger
+     - Bearer Token:
+       - type: http
+       - name: triggerSecret
      - responseHeaders: [Request-Id(String), RateLimit(String), RateLimit-Policy(String)]
      - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
      - parameter body: (body)  (optional)
@@ -591,7 +594,7 @@ open class AutomationsAPI {
 
         let localVariableRequestBuilder: RequestBuilder<TriggerAutomationResponse>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
-        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: false, apiConfiguration: apiConfiguration)
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 
     /**

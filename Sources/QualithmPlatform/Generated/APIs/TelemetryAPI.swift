@@ -15,13 +15,13 @@ open class TelemetryAPI {
      
      - parameter teamId: (path) A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60; 
      - parameter deviceId: (path) A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60; 
-     - parameter metric: (query) The metric to read 
-     - parameter from: (query) Range start, RFC 3339, inclusive 
-     - parameter to: (query) Range end, RFC 3339, exclusive 
-     - parameter bucket: (query) Bucket width in seconds. Default 60. (optional)
+     - parameter metric: (query) The metric to read: 1 to 64 ASCII letters, digits, &#x60;_&#x60;, &#x60;.&#x60; or &#x60;-&#x60; 
+     - parameter from: (query) Range start, RFC 3339, inclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included. 
+     - parameter to: (query) Range end, RFC 3339, exclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included. 
+     - parameter bucket: (query) Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)
      - parameter agg: (query) Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)
      - parameter fill: (query) &#x60;locf&#x60; carries the last observation forward across empty buckets (optional)
-     - parameter limit: (query) Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     - parameter limit: (query) Items per page, 1 to 100. Default 50. (optional)
      - parameter cursor: (query) A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: ListTelemetryResponse
@@ -40,13 +40,13 @@ open class TelemetryAPI {
      - responseHeaders: [Request-Id(String), RateLimit(String), RateLimit-Policy(String)]
      - parameter teamId: (path) A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60; 
      - parameter deviceId: (path) A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60; 
-     - parameter metric: (query) The metric to read 
-     - parameter from: (query) Range start, RFC 3339, inclusive 
-     - parameter to: (query) Range end, RFC 3339, exclusive 
-     - parameter bucket: (query) Bucket width in seconds. Default 60. (optional)
+     - parameter metric: (query) The metric to read: 1 to 64 ASCII letters, digits, &#x60;_&#x60;, &#x60;.&#x60; or &#x60;-&#x60; 
+     - parameter from: (query) Range start, RFC 3339, inclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included. 
+     - parameter to: (query) Range end, RFC 3339, exclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included. 
+     - parameter bucket: (query) Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)
      - parameter agg: (query) Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)
      - parameter fill: (query) &#x60;locf&#x60; carries the last observation forward across empty buckets (optional)
-     - parameter limit: (query) Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     - parameter limit: (query) Items per page, 1 to 100. Default 50. (optional)
      - parameter cursor: (query) A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<ListTelemetryResponse> 
