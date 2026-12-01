@@ -18,6 +18,8 @@ public struct DashboardWidget: Sendable, Codable, Hashable {
         case automation = "automation"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
+    public static let idRule = StringRule(minLength: nil, maxLength: 128, pattern: nil)
+    public static let titleRule = StringRule(minLength: nil, maxLength: 128, pattern: nil)
     /** Unique within the dashboard */
     public var id: String
     public var type: ModelType
