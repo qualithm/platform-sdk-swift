@@ -11,12 +11,12 @@ import Foundation
 /** Set while a downgrade&#39;s grace period keeps more history than the current plan does. After &#x60;endsAt&#x60;, history the current plan doesn&#39;t keep is deleted */
 public struct BillingSummaryLimitGrace: Sendable, Codable, Hashable {
 
-    /** ISO 8601 time */
-    public var endsAt: String
+    /** When the grace period ends */
+    public var endsAt: Date
     /** The days of history the grace keeps until `endsAt` */
     public var retentionDays: Int64
 
-    public init(endsAt: String, retentionDays: Int64) {
+    public init(endsAt: Date, retentionDays: Int64) {
         self.endsAt = endsAt
         self.retentionDays = retentionDays
     }
