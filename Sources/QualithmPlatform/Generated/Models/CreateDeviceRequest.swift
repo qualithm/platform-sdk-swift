@@ -13,9 +13,9 @@ public struct CreateDeviceRequest: Sendable, Codable, Hashable {
 
     public static let scopeIdRule = StringRule(minLength: nil, maxLength: nil, pattern: "^(?:scp_(?:defraa|sgsina|usnyca)_|scp_|spc_)[0-9A-HJKMNP-TV-Z]{26}$")
     /** A scope ID: `scp_<zone>_…`; also accepts the legacy `spc_…` */
-    public var scopeId: String?
+    public var scopeId: String
 
-    public init(scopeId: String? = nil) {
+    public init(scopeId: String) {
         self.scopeId = scopeId
     }
 
@@ -27,7 +27,7 @@ public struct CreateDeviceRequest: Sendable, Codable, Hashable {
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encodeIfPresent(scopeId, forKey: .scopeId)
+        try container.encode(scopeId, forKey: .scopeId)
     }
 }
 

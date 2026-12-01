@@ -155,7 +155,7 @@ open class InvitesAPI {
      List the team's pending invites
      
      - parameter teamId: (path) A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60; 
-     - parameter limit: (query) Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     - parameter limit: (query) Items per page, 1 to 100. Default 50. (optional)
      - parameter cursor: (query) A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: ListTeamInvitesResponse
@@ -173,7 +173,7 @@ open class InvitesAPI {
        - name: apiToken
      - responseHeaders: [Request-Id(String), RateLimit(String), RateLimit-Policy(String)]
      - parameter teamId: (path) A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60; 
-     - parameter limit: (query) Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     - parameter limit: (query) Items per page, 1 to 100. Default 50. (optional)
      - parameter cursor: (query) A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<ListTeamInvitesResponse> 
@@ -208,12 +208,11 @@ open class InvitesAPI {
      Read the invite an invite link names
      
      - parameter acceptInviteRequest: (body)  
-     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: LookupInviteResponse
      */
-    open class func lookupInvite(acceptInviteRequest: AcceptInviteRequest, idempotencyKey: String? = nil, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) async throws(ErrorResponse) -> LookupInviteResponse {
-        return try await lookupInviteWithRequestBuilder(acceptInviteRequest: acceptInviteRequest, idempotencyKey: idempotencyKey, apiConfiguration: apiConfiguration).execute().body
+    open class func lookupInvite(acceptInviteRequest: AcceptInviteRequest, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) async throws(ErrorResponse) -> LookupInviteResponse {
+        return try await lookupInviteWithRequestBuilder(acceptInviteRequest: acceptInviteRequest, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -225,11 +224,10 @@ open class InvitesAPI {
        - name: apiToken
      - responseHeaders: [Request-Id(String), RateLimit(String), RateLimit-Policy(String)]
      - parameter acceptInviteRequest: (body)  
-     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<LookupInviteResponse> 
      */
-    open class func lookupInviteWithRequestBuilder(acceptInviteRequest: AcceptInviteRequest, idempotencyKey: String? = nil, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) -> RequestBuilder<LookupInviteResponse> {
+    open class func lookupInviteWithRequestBuilder(acceptInviteRequest: AcceptInviteRequest, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) -> RequestBuilder<LookupInviteResponse> {
         let localVariablePath = "/v1/invites/lookup"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: acceptInviteRequest, codableHelper: apiConfiguration.codableHelper)
@@ -238,7 +236,6 @@ open class InvitesAPI {
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [
             "Content-Type": "application/json",
-            "Idempotency-Key": idempotencyKey?.asParameter(codableHelper: apiConfiguration.codableHelper),
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
