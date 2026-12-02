@@ -10,6 +10,7 @@ import Foundation
 
 public struct CreateDeviceCommandRequest: Sendable, Codable, Hashable {
 
+    public static let dedupKeyRule = StringRule(minLength: 1, maxLength: 512, pattern: nil)
     /** The capability key the device declared */
     public var capability: String
     /** Omitted for a `trigger` capability */
