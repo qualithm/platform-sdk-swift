@@ -50,6 +50,8 @@ public struct ApiToken: Sendable, Codable, Hashable {
         case automationPeriodRead = "automation.read"
         case automationPeriodWrite = "automation.write"
         case automationPeriodRun = "automation.run"
+        case supportPeriodRead = "support.read"
+        case supportPeriodWrite = "support.write"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public static let idRule = StringRule(minLength: nil, maxLength: nil, pattern: "^(?:tok_)[0-9A-HJKMNP-TV-Z]{26}$")
