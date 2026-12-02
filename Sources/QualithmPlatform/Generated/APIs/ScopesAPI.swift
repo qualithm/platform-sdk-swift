@@ -26,6 +26,7 @@ open class ScopesAPI {
     /**
      Create a scope, top-level in a zone or under a parent
      - POST /v1/teams/{teamId}/scopes
+     - `409` with `scope_too_deep` when the new scope would sit deeper than 16 levels, or `scope_limit` when the team already holds 1000 live scopes; `zone_mismatch` when `zone` differs from the parent's.
      - Bearer Token:
        - type: http
        - name: apiToken
