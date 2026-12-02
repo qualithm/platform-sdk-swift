@@ -10,9 +10,9 @@ import Foundation
 
 public struct UpdateCapabilityRequest: Sendable, Codable, Hashable {
 
-    /** Display name; `null` clears it */
+    /** Display name of 1 to 64 characters; `null` clears it */
     public var name: String?
-    /** Replaces the capability's tags */
+    /** Replaces the capability's tags: at most 32, each 1 to 64 characters after trimming */
     public var tags: [String]?
 
     public init(name: String? = nil, tags: [String]? = nil) {
