@@ -13,15 +13,18 @@ public struct SupportTicketPage: Sendable, Codable, Hashable {
     public var items: [SupportTicket]
     /** Pass as `cursor` to read the next page; `null` on the last page */
     public var nextCursor: String?
+    public var allowance: SupportTicketAllowance
 
-    public init(items: [SupportTicket], nextCursor: String?) {
+    public init(items: [SupportTicket], nextCursor: String?, allowance: SupportTicketAllowance) {
         self.items = items
         self.nextCursor = nextCursor
+        self.allowance = allowance
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case items
         case nextCursor
+        case allowance
     }
 
     // Encodable protocol methods
@@ -30,6 +33,7 @@ public struct SupportTicketPage: Sendable, Codable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(items, forKey: .items)
         try container.encode(nextCursor, forKey: .nextCursor)
+        try container.encode(allowance, forKey: .allowance)
     }
 }
 
