@@ -26,10 +26,11 @@ public struct Usage: Sendable, Codable, Hashable {
     public var limitGrace: BillingSummaryLimitGrace?
     public var limits: BillingSummaryLimits
     public var usage: BillingSummaryUsage
+    public var overage: BillingSummaryOverage
     public var paymentFailed: UsagePaymentFailed?
     public var connectedDevices: UsageConnectedDevices?
 
-    public init(deviceTotal: Int64, scopeTotal: Int64, tier: Tier, month: String, limitGrace: BillingSummaryLimitGrace?, limits: BillingSummaryLimits, usage: BillingSummaryUsage, paymentFailed: UsagePaymentFailed?, connectedDevices: UsageConnectedDevices?) {
+    public init(deviceTotal: Int64, scopeTotal: Int64, tier: Tier, month: String, limitGrace: BillingSummaryLimitGrace?, limits: BillingSummaryLimits, usage: BillingSummaryUsage, overage: BillingSummaryOverage, paymentFailed: UsagePaymentFailed?, connectedDevices: UsageConnectedDevices?) {
         self.deviceTotal = deviceTotal
         self.scopeTotal = scopeTotal
         self.tier = tier
@@ -37,6 +38,7 @@ public struct Usage: Sendable, Codable, Hashable {
         self.limitGrace = limitGrace
         self.limits = limits
         self.usage = usage
+        self.overage = overage
         self.paymentFailed = paymentFailed
         self.connectedDevices = connectedDevices
     }
@@ -49,6 +51,7 @@ public struct Usage: Sendable, Codable, Hashable {
         case limitGrace
         case limits
         case usage
+        case overage
         case paymentFailed
         case connectedDevices
     }
@@ -64,6 +67,7 @@ public struct Usage: Sendable, Codable, Hashable {
         try container.encode(limitGrace, forKey: .limitGrace)
         try container.encode(limits, forKey: .limits)
         try container.encode(usage, forKey: .usage)
+        try container.encode(overage, forKey: .overage)
         try container.encode(paymentFailed, forKey: .paymentFailed)
         try container.encode(connectedDevices, forKey: .connectedDevices)
     }

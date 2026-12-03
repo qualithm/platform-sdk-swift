@@ -15,17 +15,21 @@ public struct BillingUsageDimension: Sendable, Codable, Hashable {
     public var limit: Int64
     /** True while this dimension is throttled: devices' new events are refused, or automation runs are recorded as `limited`, until the month resets. Read from the live count the platform enforces, so it can turn true before the hourly `used` reaches `limit` */
     public var throttled: Bool
+    /** The highest share of `limit` used this month that notifies the team's owners: 50, 80 or 100, or 0 below half. Read from the hourly `used` */
+    public var threshold: Int64
 
-    public init(used: Int64, limit: Int64, throttled: Bool) {
+    public init(used: Int64, limit: Int64, throttled: Bool, threshold: Int64) {
         self.used = used
         self.limit = limit
         self.throttled = throttled
+        self.threshold = threshold
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case used
         case limit
         case throttled
+        case threshold
     }
 
     // Encodable protocol methods
@@ -35,6 +39,7 @@ public struct BillingUsageDimension: Sendable, Codable, Hashable {
         try container.encode(used, forKey: .used)
         try container.encode(limit, forKey: .limit)
         try container.encode(throttled, forKey: .throttled)
+        try container.encode(threshold, forKey: .threshold)
     }
 }
 
