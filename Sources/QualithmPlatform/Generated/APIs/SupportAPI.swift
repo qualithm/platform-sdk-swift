@@ -235,7 +235,7 @@ open class SupportAPI {
      List the team's support tickets
      
      - parameter teamId: (path) A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60; 
-     - parameter status: (query)  (optional)
+     - parameter status: (query) Tickets in this status; repeat &#x60;status&#x60; to list tickets in any of several (optional)
      - parameter limit: (query) Items per page, 1 to 100. Default 50. (optional)
      - parameter cursor: (query) A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      - parameter apiConfiguration: The configuration for the http request.
@@ -254,7 +254,7 @@ open class SupportAPI {
        - name: apiToken
      - responseHeaders: [Request-Id(String), RateLimit(String), RateLimit-Policy(String)]
      - parameter teamId: (path) A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60; 
-     - parameter status: (query)  (optional)
+     - parameter status: (query) Tickets in this status; repeat &#x60;status&#x60; to list tickets in any of several (optional)
      - parameter limit: (query) Items per page, 1 to 100. Default 50. (optional)
      - parameter cursor: (query) A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      - parameter apiConfiguration: The configuration for the http request.

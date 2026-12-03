@@ -59,6 +59,56 @@ open class DashboardsAPI {
     }
 
     /**
+     Create a dashboard's share link
+     
+     - parameter teamId: (path) The team the request acts on 
+     - parameter dashboardId: (path) A dashboard ID: &#x60;dsh_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dash_…&#x60; 
+     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: CreateDashboardShareResponse
+     */
+    open class func createDashboardShare(teamId: String, dashboardId: String, idempotencyKey: String? = nil, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) async throws(ErrorResponse) -> CreateDashboardShareResponse {
+        return try await createDashboardShareWithRequestBuilder(teamId: teamId, dashboardId: dashboardId, idempotencyKey: idempotencyKey, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Create a dashboard's share link
+     - POST /v1/teams/{teamId}/dashboards/{dashboardId}/share
+     - Bearer Token:
+       - type: http
+       - name: apiToken
+     - responseHeaders: [Request-Id(String), RateLimit(String), RateLimit-Policy(String)]
+     - parameter teamId: (path) The team the request acts on 
+     - parameter dashboardId: (path) A dashboard ID: &#x60;dsh_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dash_…&#x60; 
+     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<CreateDashboardShareResponse> 
+     */
+    open class func createDashboardShareWithRequestBuilder(teamId: String, dashboardId: String, idempotencyKey: String? = nil, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) -> RequestBuilder<CreateDashboardShareResponse> {
+        var localVariablePath = "/v1/teams/{teamId}/dashboards/{dashboardId}/share"
+        let teamIdPreEscape = "\(APIHelper.mapValueToPathItem(teamId))"
+        let teamIdPostEscape = teamIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{teamId}", with: teamIdPostEscape, options: .literal, range: nil)
+        let dashboardIdPreEscape = "\(APIHelper.mapValueToPathItem(dashboardId))"
+        let dashboardIdPostEscape = dashboardIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{dashboardId}", with: dashboardIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            "Idempotency-Key": idempotencyKey?.asParameter(codableHelper: apiConfiguration.codableHelper),
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateDashboardShareResponse>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      Delete a dashboard
      
      - parameter teamId: (path) The team the request acts on 
@@ -98,6 +148,53 @@ open class DashboardsAPI {
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [
             "If-Match": ifMatch?.asParameter(codableHelper: apiConfiguration.codableHelper),
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<Void>.Type = apiConfiguration.requestBuilderFactory.getNonDecodableBuilder()
+
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
+     Revoke a dashboard's share link
+     
+     - parameter teamId: (path) The team the request acts on 
+     - parameter dashboardId: (path) A dashboard ID: &#x60;dsh_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dash_…&#x60; 
+     - parameter apiConfiguration: The configuration for the http request.
+     */
+    open class func deleteDashboardShare(teamId: String, dashboardId: String, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) async throws(ErrorResponse) {
+        return try await deleteDashboardShareWithRequestBuilder(teamId: teamId, dashboardId: dashboardId, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Revoke a dashboard's share link
+     - DELETE /v1/teams/{teamId}/dashboards/{dashboardId}/share
+     - Bearer Token:
+       - type: http
+       - name: apiToken
+     - responseHeaders: [Request-Id(String), RateLimit(String), RateLimit-Policy(String)]
+     - parameter teamId: (path) The team the request acts on 
+     - parameter dashboardId: (path) A dashboard ID: &#x60;dsh_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dash_…&#x60; 
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<Void> 
+     */
+    open class func deleteDashboardShareWithRequestBuilder(teamId: String, dashboardId: String, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) -> RequestBuilder<Void> {
+        var localVariablePath = "/v1/teams/{teamId}/dashboards/{dashboardId}/share"
+        let teamIdPreEscape = "\(APIHelper.mapValueToPathItem(teamId))"
+        let teamIdPostEscape = teamIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{teamId}", with: teamIdPostEscape, options: .literal, range: nil)
+        let dashboardIdPreEscape = "\(APIHelper.mapValueToPathItem(dashboardId))"
+        let dashboardIdPostEscape = dashboardIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{dashboardId}", with: dashboardIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
@@ -156,6 +253,232 @@ open class DashboardsAPI {
     }
 
     /**
+     Get a dashboard's live share link, without its token
+     
+     - parameter teamId: (path) The team the request acts on 
+     - parameter dashboardId: (path) A dashboard ID: &#x60;dsh_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dash_…&#x60; 
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: GetDashboardShareResponse
+     */
+    open class func getDashboardShare(teamId: String, dashboardId: String, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) async throws(ErrorResponse) -> GetDashboardShareResponse {
+        return try await getDashboardShareWithRequestBuilder(teamId: teamId, dashboardId: dashboardId, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Get a dashboard's live share link, without its token
+     - GET /v1/teams/{teamId}/dashboards/{dashboardId}/share
+     - Bearer Token:
+       - type: http
+       - name: apiToken
+     - responseHeaders: [Request-Id(String), RateLimit(String), RateLimit-Policy(String)]
+     - parameter teamId: (path) The team the request acts on 
+     - parameter dashboardId: (path) A dashboard ID: &#x60;dsh_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dash_…&#x60; 
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<GetDashboardShareResponse> 
+     */
+    open class func getDashboardShareWithRequestBuilder(teamId: String, dashboardId: String, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) -> RequestBuilder<GetDashboardShareResponse> {
+        var localVariablePath = "/v1/teams/{teamId}/dashboards/{dashboardId}/share"
+        let teamIdPreEscape = "\(APIHelper.mapValueToPathItem(teamId))"
+        let teamIdPostEscape = teamIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{teamId}", with: teamIdPostEscape, options: .literal, range: nil)
+        let dashboardIdPreEscape = "\(APIHelper.mapValueToPathItem(dashboardId))"
+        let dashboardIdPostEscape = dashboardIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{dashboardId}", with: dashboardIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetDashboardShareResponse>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
+     Read the dashboard a share link shows
+     
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: GetSharedDashboardResponse
+     */
+    open class func getSharedDashboard(apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) async throws(ErrorResponse) -> GetSharedDashboardResponse {
+        return try await getSharedDashboardWithRequestBuilder(apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Read the dashboard a share link shows
+     - GET /v1/shared/dashboard
+     - Its name and widgets. A widget's device is the one it resolves to, and an ID outside the team or the dashboard's scope is left out.
+     - API Key:
+       - type: apiKey Authorization (HEADER)
+       - name: shareToken
+     - responseHeaders: [Request-Id(String), RateLimit(String), RateLimit-Policy(String)]
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<GetSharedDashboardResponse> 
+     */
+    open class func getSharedDashboardWithRequestBuilder(apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) -> RequestBuilder<GetSharedDashboardResponse> {
+        let localVariablePath = "/v1/shared/dashboard"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetSharedDashboardResponse>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
+     Read the latest run of each of a shared dashboard's automations
+     
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: GetSharedDashboardAutomationsResponse
+     */
+    open class func getSharedDashboardAutomations(apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) async throws(ErrorResponse) -> GetSharedDashboardAutomationsResponse {
+        return try await getSharedDashboardAutomationsWithRequestBuilder(apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Read the latest run of each of a shared dashboard's automations
+     - GET /v1/shared/dashboard/automations
+     - By `automationId`, ascending.
+     - API Key:
+       - type: apiKey Authorization (HEADER)
+       - name: shareToken
+     - responseHeaders: [Request-Id(String), RateLimit(String), RateLimit-Policy(String)]
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<GetSharedDashboardAutomationsResponse> 
+     */
+    open class func getSharedDashboardAutomationsWithRequestBuilder(apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) -> RequestBuilder<GetSharedDashboardAutomationsResponse> {
+        let localVariablePath = "/v1/shared/dashboard/automations"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetSharedDashboardAutomationsResponse>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
+     * enum for parameter window
+     */
+    public enum Window_getSharedDashboardTelemetry: String, Sendable, CaseIterable {
+        case _1h = "1h"
+        case _24h = "24h"
+        case _7d = "7d"
+        case _30d = "30d"
+    }
+
+    /**
+     Read a shared dashboard device's metric over a fixed window
+     
+     - parameter deviceId: (query) A device the dashboard names 
+     - parameter metric: (query) A metric the dashboard reads from that device: 1 to 64 ASCII letters, digits, &#x60;_&#x60;, &#x60;.&#x60; or &#x60;-&#x60; 
+     - parameter window: (query) How far back to read; the server picks the bucket 
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: GetSharedDashboardTelemetryResponse
+     */
+    open class func getSharedDashboardTelemetry(deviceId: String, metric: String, window: Window_getSharedDashboardTelemetry, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) async throws(ErrorResponse) -> GetSharedDashboardTelemetryResponse {
+        return try await getSharedDashboardTelemetryWithRequestBuilder(deviceId: deviceId, metric: metric, window: window, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Read a shared dashboard device's metric over a fixed window
+     - GET /v1/shared/dashboard/telemetry
+     - Bucketed averages by bucket start, ascending. Only a device and metric the dashboard's widgets read.
+     - API Key:
+       - type: apiKey Authorization (HEADER)
+       - name: shareToken
+     - responseHeaders: [Request-Id(String), RateLimit(String), RateLimit-Policy(String)]
+     - parameter deviceId: (query) A device the dashboard names 
+     - parameter metric: (query) A metric the dashboard reads from that device: 1 to 64 ASCII letters, digits, &#x60;_&#x60;, &#x60;.&#x60; or &#x60;-&#x60; 
+     - parameter window: (query) How far back to read; the server picks the bucket 
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<GetSharedDashboardTelemetryResponse> 
+     */
+    open class func getSharedDashboardTelemetryWithRequestBuilder(deviceId: String, metric: String, window: Window_getSharedDashboardTelemetry, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) -> RequestBuilder<GetSharedDashboardTelemetryResponse> {
+        let localVariablePath = "/v1/shared/dashboard/telemetry"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        let localVariableQueryParameters: [String: (wrappedValue: (any Sendable)?, isExplode: Bool)] = [
+            "deviceId": (wrappedValue: deviceId.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "metric": (wrappedValue: metric.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "window": (wrappedValue: window.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+        ]
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems(localVariableQueryParameters)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetSharedDashboardTelemetryResponse>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
+     Read the latest values of a shared dashboard's devices
+     
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: GetSharedDashboardValuesResponse
+     */
+    open class func getSharedDashboardValues(apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) async throws(ErrorResponse) -> GetSharedDashboardValuesResponse {
+        return try await getSharedDashboardValuesWithRequestBuilder(apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Read the latest values of a shared dashboard's devices
+     - GET /v1/shared/dashboard/values
+     - By `deviceId`, ascending. A device that has never reported has no row.
+     - API Key:
+       - type: apiKey Authorization (HEADER)
+       - name: shareToken
+     - responseHeaders: [Request-Id(String), RateLimit(String), RateLimit-Policy(String)]
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<GetSharedDashboardValuesResponse> 
+     */
+    open class func getSharedDashboardValuesWithRequestBuilder(apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) -> RequestBuilder<GetSharedDashboardValuesResponse> {
+        let localVariablePath = "/v1/shared/dashboard/values"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetSharedDashboardValuesResponse>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      List the team's dashboards
      
      - parameter teamId: (path) The team the request acts on 
@@ -204,6 +527,44 @@ open class DashboardsAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<ListDashboardsResponse>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
+     Stream a shared dashboard's live events
+     
+     - parameter apiConfiguration: The configuration for the http request.
+     */
+    open class func streamSharedDashboardEvents(apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) async throws(ErrorResponse) {
+        return try await streamSharedDashboardEventsWithRequestBuilder(apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Stream a shared dashboard's live events
+     - GET /v1/shared/dashboard/events
+     - `device.state` for the dashboard's devices, with only the metrics its widgets read, and `automation.run` for its automations, with only the status and times. A link that stops resolving ends the stream with `sse:error`, and every stream ends within an hour: reconnect on `sse:close`.
+     - API Key:
+       - type: apiKey Authorization (HEADER)
+       - name: shareToken
+     - responseHeaders: [Request-Id(String), RateLimit(String), RateLimit-Policy(String)]
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<Void> 
+     */
+    open class func streamSharedDashboardEventsWithRequestBuilder(apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) -> RequestBuilder<Void> {
+        let localVariablePath = "/v1/shared/dashboard/events"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<Void>.Type = apiConfiguration.requestBuilderFactory.getNonDecodableBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
