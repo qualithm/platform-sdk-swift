@@ -24,6 +24,7 @@ public struct BillingSummary: Sendable, Codable, Hashable {
     public var limitGrace: BillingSummaryLimitGrace?
     public var limits: BillingSummaryLimits
     public var usage: BillingSummaryUsage
+    public var overage: BillingSummaryOverage
     /** What the next renewal will charge before tax, after the discount that still applies; zero for a plan set to end. A plan change mid-period adds its proration to that bill, which this leaves out. The plan price when `estimated` is true */
     public var monthlyTotal: Money
     public var upcomingInvoice: BillingSummaryUpcomingInvoice?
@@ -31,18 +32,21 @@ public struct BillingSummary: Sendable, Codable, Hashable {
     public var estimated: Bool
     public var cancellation: BillingSummaryCancellation?
     public var slaCredit: BillingSummarySlaCredit?
+    public var cheaperPlan: BillingSummaryCheaperPlan?
 
-    public init(tier: Tier, month: String, limitGrace: BillingSummaryLimitGrace?, limits: BillingSummaryLimits, usage: BillingSummaryUsage, monthlyTotal: Money, upcomingInvoice: BillingSummaryUpcomingInvoice?, estimated: Bool, cancellation: BillingSummaryCancellation?, slaCredit: BillingSummarySlaCredit?) {
+    public init(tier: Tier, month: String, limitGrace: BillingSummaryLimitGrace?, limits: BillingSummaryLimits, usage: BillingSummaryUsage, overage: BillingSummaryOverage, monthlyTotal: Money, upcomingInvoice: BillingSummaryUpcomingInvoice?, estimated: Bool, cancellation: BillingSummaryCancellation?, slaCredit: BillingSummarySlaCredit?, cheaperPlan: BillingSummaryCheaperPlan?) {
         self.tier = tier
         self.month = month
         self.limitGrace = limitGrace
         self.limits = limits
         self.usage = usage
+        self.overage = overage
         self.monthlyTotal = monthlyTotal
         self.upcomingInvoice = upcomingInvoice
         self.estimated = estimated
         self.cancellation = cancellation
         self.slaCredit = slaCredit
+        self.cheaperPlan = cheaperPlan
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -51,11 +55,13 @@ public struct BillingSummary: Sendable, Codable, Hashable {
         case limitGrace
         case limits
         case usage
+        case overage
         case monthlyTotal
         case upcomingInvoice
         case estimated
         case cancellation
         case slaCredit
+        case cheaperPlan
     }
 
     // Encodable protocol methods
@@ -67,11 +73,13 @@ public struct BillingSummary: Sendable, Codable, Hashable {
         try container.encode(limitGrace, forKey: .limitGrace)
         try container.encode(limits, forKey: .limits)
         try container.encode(usage, forKey: .usage)
+        try container.encode(overage, forKey: .overage)
         try container.encode(monthlyTotal, forKey: .monthlyTotal)
         try container.encode(upcomingInvoice, forKey: .upcomingInvoice)
         try container.encode(estimated, forKey: .estimated)
         try container.encode(cancellation, forKey: .cancellation)
         try container.encode(slaCredit, forKey: .slaCredit)
+        try container.encode(cheaperPlan, forKey: .cheaperPlan)
     }
 }
 
