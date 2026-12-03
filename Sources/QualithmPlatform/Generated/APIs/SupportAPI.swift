@@ -248,7 +248,7 @@ open class SupportAPI {
     /**
      List the team's support tickets
      - GET /v1/teams/{teamId}/support/tickets
-     - Newest first, by `createdAt` then `id`.
+     - Newest first, by `createdAt` then `id`. Every page carries the team's ticket allowance for the month.
      - Bearer Token:
        - type: http
        - name: apiToken
@@ -303,7 +303,7 @@ open class SupportAPI {
     /**
      Open a support ticket
      - POST /v1/teams/{teamId}/support/tickets
-     - Attach the error codes and request IDs you hit: known error codes set the severity, and a ticket whose error codes match one of the team's open tickets joins it as a +1 instead of opening another.
+     - Attach the error codes and request IDs you hit: known error codes set the severity, and a ticket whose error codes match one of the team's open tickets joins it as a +1 instead of opening another. A ticket past the month's allowance is still opened, and answered at best effort; account access, billing, security, data protection and outage tickets never count against it.
      - Bearer Token:
        - type: http
        - name: apiToken
