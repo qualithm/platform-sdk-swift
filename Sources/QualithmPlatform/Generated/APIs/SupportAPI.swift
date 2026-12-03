@@ -27,7 +27,7 @@ open class SupportAPI {
     /**
      Add a message to a support ticket
      - POST /v1/teams/{teamId}/support/tickets/{ticketId}/messages
-     - A message on a pending or closed ticket reopens it.
+     - A message on a pending or closed ticket reopens it, and ends its link to a known problem whose fix is deployed.
      - Bearer Token:
        - type: http
        - name: apiToken
@@ -166,6 +166,65 @@ open class SupportAPI {
     /**
      * enum for parameter status
      */
+    public enum Status_listKnownProblems: String, Sendable, CaseIterable {
+        case _open = "open"
+        case resolved = "resolved"
+    }
+
+    /**
+     List known problems
+     
+     - parameter status: (query)  (optional)
+     - parameter errorCode: (query) Only known problems that explain this error code (optional)
+     - parameter limit: (query) Items per page, 1 to 100. Default 50. (optional)
+     - parameter cursor: (query) A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: ListKnownProblemsResponse
+     */
+    open class func listKnownProblems(status: Status_listKnownProblems? = nil, errorCode: String? = nil, limit: Int? = nil, cursor: String? = nil, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) async throws(ErrorResponse) -> ListKnownProblemsResponse {
+        return try await listKnownProblemsWithRequestBuilder(status: status, errorCode: errorCode, limit: limit, cursor: cursor, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     List known problems
+     - GET /v1/known-problems
+     - Newest first, by `createdAt` then `id`. Pass `errorCode` to check an error you hit before opening a ticket; subscribe your team to a match instead of filing.
+     - responseHeaders: [Request-Id(String), RateLimit(String), RateLimit-Policy(String)]
+     - parameter status: (query)  (optional)
+     - parameter errorCode: (query) Only known problems that explain this error code (optional)
+     - parameter limit: (query) Items per page, 1 to 100. Default 50. (optional)
+     - parameter cursor: (query) A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<ListKnownProblemsResponse> 
+     */
+    open class func listKnownProblemsWithRequestBuilder(status: Status_listKnownProblems? = nil, errorCode: String? = nil, limit: Int? = nil, cursor: String? = nil, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) -> RequestBuilder<ListKnownProblemsResponse> {
+        let localVariablePath = "/v1/known-problems"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        let localVariableQueryParameters: [String: (wrappedValue: (any Sendable)?, isExplode: Bool)] = [
+            "status": (wrappedValue: status?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "errorCode": (wrappedValue: errorCode?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "limit": (wrappedValue: limit?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "cursor": (wrappedValue: cursor?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+        ]
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems(localVariableQueryParameters)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListKnownProblemsResponse>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: false, apiConfiguration: apiConfiguration)
+    }
+
+    /**
+     * enum for parameter status
+     */
     public enum Status_listSupportTickets: String, Sendable, CaseIterable {
         case _open = "open"
         case pending = "pending"
@@ -275,5 +334,104 @@ open class SupportAPI {
         let localVariableRequestBuilder: RequestBuilder<OpenSupportTicketResponse>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
+     Subscribe the team to a known problem
+     
+     - parameter teamId: (path) A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60; 
+     - parameter knownProblemId: (path) A known problem ID: &#x60;kpb_…&#x60; 
+     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: SubscribeKnownProblemResponse
+     */
+    open class func subscribeKnownProblem(teamId: String, knownProblemId: String, idempotencyKey: String? = nil, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) async throws(ErrorResponse) -> SubscribeKnownProblemResponse {
+        return try await subscribeKnownProblemWithRequestBuilder(teamId: teamId, knownProblemId: knownProblemId, idempotencyKey: idempotencyKey, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Subscribe the team to a known problem
+     - POST /v1/teams/{teamId}/support/known-problems/{knownProblemId}/subscription
+     - Counts as the team's +1 instead of a ticket, and you get an email when the fix is deployed. Subscribing again changes nothing.
+     - Bearer Token:
+       - type: http
+       - name: apiToken
+     - responseHeaders: [Request-Id(String), RateLimit(String), RateLimit-Policy(String)]
+     - parameter teamId: (path) A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60; 
+     - parameter knownProblemId: (path) A known problem ID: &#x60;kpb_…&#x60; 
+     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<SubscribeKnownProblemResponse> 
+     */
+    open class func subscribeKnownProblemWithRequestBuilder(teamId: String, knownProblemId: String, idempotencyKey: String? = nil, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) -> RequestBuilder<SubscribeKnownProblemResponse> {
+        var localVariablePath = "/v1/teams/{teamId}/support/known-problems/{knownProblemId}/subscription"
+        let teamIdPreEscape = "\(APIHelper.mapValueToPathItem(teamId))"
+        let teamIdPostEscape = teamIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{teamId}", with: teamIdPostEscape, options: .literal, range: nil)
+        let knownProblemIdPreEscape = "\(APIHelper.mapValueToPathItem(knownProblemId))"
+        let knownProblemIdPostEscape = knownProblemIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{knownProblemId}", with: knownProblemIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            "Idempotency-Key": idempotencyKey?.asParameter(codableHelper: apiConfiguration.codableHelper),
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<SubscribeKnownProblemResponse>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
+     Unsubscribe the team from a known problem
+     
+     - parameter teamId: (path) A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60; 
+     - parameter knownProblemId: (path) A known problem ID: &#x60;kpb_…&#x60; 
+     - parameter apiConfiguration: The configuration for the http request.
+     */
+    open class func unsubscribeKnownProblem(teamId: String, knownProblemId: String, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) async throws(ErrorResponse) {
+        return try await unsubscribeKnownProblemWithRequestBuilder(teamId: teamId, knownProblemId: knownProblemId, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Unsubscribe the team from a known problem
+     - DELETE /v1/teams/{teamId}/support/known-problems/{knownProblemId}/subscription
+     - Unsubscribing a team that isn't subscribed changes nothing.
+     - Bearer Token:
+       - type: http
+       - name: apiToken
+     - responseHeaders: [Request-Id(String), RateLimit(String), RateLimit-Policy(String)]
+     - parameter teamId: (path) A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60; 
+     - parameter knownProblemId: (path) A known problem ID: &#x60;kpb_…&#x60; 
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<Void> 
+     */
+    open class func unsubscribeKnownProblemWithRequestBuilder(teamId: String, knownProblemId: String, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) -> RequestBuilder<Void> {
+        var localVariablePath = "/v1/teams/{teamId}/support/known-problems/{knownProblemId}/subscription"
+        let teamIdPreEscape = "\(APIHelper.mapValueToPathItem(teamId))"
+        let teamIdPostEscape = teamIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{teamId}", with: teamIdPostEscape, options: .literal, range: nil)
+        let knownProblemIdPreEscape = "\(APIHelper.mapValueToPathItem(knownProblemId))"
+        let knownProblemIdPostEscape = knownProblemIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{knownProblemId}", with: knownProblemIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<Void>.Type = apiConfiguration.requestBuilderFactory.getNonDecodableBuilder()
+
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 }

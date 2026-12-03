@@ -50,6 +50,7 @@ public struct SupportTicket: Sendable, Codable, Hashable {
     }
     public static let idRule = StringRule(minLength: nil, maxLength: nil, pattern: "^(?:tkt_)[0-9A-HJKMNP-TV-Z]{26}$")
     public static let teamIdRule = StringRule(minLength: nil, maxLength: nil, pattern: "^(?:tem_|tm_)[0-9A-HJKMNP-TV-Z]{26}$")
+    public static let knownProblemIdRule = StringRule(minLength: nil, maxLength: nil, pattern: "^(?:kpb_)[0-9A-HJKMNP-TV-Z]{26}$")
     /** A support ticket ID: `tkt_…` */
     public var id: String
     /** A team ID: `tem_…`; also accepts the legacy `tm_…` */
@@ -68,6 +69,8 @@ public struct SupportTicket: Sendable, Codable, Hashable {
     public var bestEffort: Bool
     /** Repeats of the same failure from the team that joined this ticket */
     public var plusOnes: Int64
+    /** A known problem ID: `kpb_…` */
+    public var knownProblemId: String?
     public var diagnostics: SupportTicketDiagnostics
     /** UTC time, RFC 3339 */
     public var dueAt: Date?
@@ -78,7 +81,7 @@ public struct SupportTicket: Sendable, Codable, Hashable {
     /** UTC time, RFC 3339 */
     public var updatedAt: Date
 
-    public init(id: String, teamId: String, subject: String, status: Status, channel: Channel, category: Category, severity: Severity, severityInferred: Bool, planTier: PlanTier, bestEffort: Bool, plusOnes: Int64, diagnostics: SupportTicketDiagnostics, dueAt: Date?, closedAt: Date?, createdAt: Date, updatedAt: Date) {
+    public init(id: String, teamId: String, subject: String, status: Status, channel: Channel, category: Category, severity: Severity, severityInferred: Bool, planTier: PlanTier, bestEffort: Bool, plusOnes: Int64, knownProblemId: String?, diagnostics: SupportTicketDiagnostics, dueAt: Date?, closedAt: Date?, createdAt: Date, updatedAt: Date) {
         self.id = id
         self.teamId = teamId
         self.subject = subject
@@ -90,6 +93,7 @@ public struct SupportTicket: Sendable, Codable, Hashable {
         self.planTier = planTier
         self.bestEffort = bestEffort
         self.plusOnes = plusOnes
+        self.knownProblemId = knownProblemId
         self.diagnostics = diagnostics
         self.dueAt = dueAt
         self.closedAt = closedAt
@@ -109,6 +113,7 @@ public struct SupportTicket: Sendable, Codable, Hashable {
         case planTier
         case bestEffort
         case plusOnes
+        case knownProblemId
         case diagnostics
         case dueAt
         case closedAt
@@ -131,6 +136,7 @@ public struct SupportTicket: Sendable, Codable, Hashable {
         try container.encode(planTier, forKey: .planTier)
         try container.encode(bestEffort, forKey: .bestEffort)
         try container.encode(plusOnes, forKey: .plusOnes)
+        try container.encode(knownProblemId, forKey: .knownProblemId)
         try container.encode(diagnostics, forKey: .diagnostics)
         try container.encode(dueAt, forKey: .dueAt)
         try container.encode(closedAt, forKey: .closedAt)

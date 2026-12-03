@@ -13,15 +13,19 @@ public struct EnrollmentCode: Sendable, Codable, Hashable {
     public var enrollment: Enrollment
     /** The claim code, shown only once */
     public var code: String
+    /** Where the device claims its code: the setup file's provisioningUrl */
+    public var provisioningUrl: String
 
-    public init(enrollment: Enrollment, code: String) {
+    public init(enrollment: Enrollment, code: String, provisioningUrl: String) {
         self.enrollment = enrollment
         self.code = code
+        self.provisioningUrl = provisioningUrl
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case enrollment
         case code
+        case provisioningUrl
     }
 
     // Encodable protocol methods
@@ -30,6 +34,7 @@ public struct EnrollmentCode: Sendable, Codable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(enrollment, forKey: .enrollment)
         try container.encode(code, forKey: .code)
+        try container.encode(provisioningUrl, forKey: .provisioningUrl)
     }
 }
 
