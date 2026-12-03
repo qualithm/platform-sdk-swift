@@ -23,14 +23,17 @@ public struct SupportTicketMessage: Sendable, Codable, Hashable {
     /** A support ticket ID: `tkt_…` */
     public var ticketId: String
     public var authorKind: AuthorKind
+    /** Who wrote it: the team member, the person who mailed the ticket in, or Qualithm Support; null when unknown */
+    public var authorName: String?
     public var body: String
     /** UTC time, RFC 3339 */
     public var createdAt: Date
 
-    public init(id: String, ticketId: String, authorKind: AuthorKind, body: String, createdAt: Date) {
+    public init(id: String, ticketId: String, authorKind: AuthorKind, authorName: String?, body: String, createdAt: Date) {
         self.id = id
         self.ticketId = ticketId
         self.authorKind = authorKind
+        self.authorName = authorName
         self.body = body
         self.createdAt = createdAt
     }
@@ -39,6 +42,7 @@ public struct SupportTicketMessage: Sendable, Codable, Hashable {
         case id
         case ticketId
         case authorKind
+        case authorName
         case body
         case createdAt
     }
@@ -50,6 +54,7 @@ public struct SupportTicketMessage: Sendable, Codable, Hashable {
         try container.encode(id, forKey: .id)
         try container.encode(ticketId, forKey: .ticketId)
         try container.encode(authorKind, forKey: .authorKind)
+        try container.encode(authorName, forKey: .authorName)
         try container.encode(body, forKey: .body)
         try container.encode(createdAt, forKey: .createdAt)
     }
