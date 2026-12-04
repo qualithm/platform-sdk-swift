@@ -11,6 +11,8 @@ type comes from the spec the API serves, so the client changes when the API does
 
 - **Every management operation** — one typed `async` call per operation, grouped by resource
   (`DevicesAPI`, `AutomationsAPI`, …), with the spec's names
+- **Typed event streams** — the live team and shared dashboard streams as an `AsyncSequence` of
+  events
 - **One error type** — every failure is a `PlatformError` carrying the API's stable `code`
 - **Configured from the environment** — `QUALITHM_API_TOKEN` and `QUALITHM_API_URL`
 - **No dependencies** — Foundation's `URLSession` only
@@ -92,6 +94,29 @@ repeat {
 } while cursor != nil
 ```
 
+### Read the event stream
+
+The team's live events arrive as Server-Sent Events, so read them with `platform.streamEvents`, not
+the generated `EventsAPI.streamEvents`. Each event's `kind` is a `TeamEvent` carrying its generated
+model, and `id` is the frame's `id:`. Iterating sends the request; cancelling the task, or leaving
+the loop, ends the stream:
+
+```swift
+for try await event in platform.streamEvents(teamId: teamId) {
+  switch event.kind {
+  case .deviceState(let change): print("\(change.deviceId) online: \(change.online)")
+  case .automationRun(let run): print("\(run.automationId): \(run.status)")
+  default: break
+  }
+}
+```
+
+The stream doesn't reconnect. It ends after `sse:close`: open a new one, unless an `sse:error` came
+first. A stream that drops before `sse:close`, or goes silent for 45 seconds, throws a
+`PlatformError.transport`: reconnect then too. A reader more than 4 MiB of events behind fails the
+same way, so handle slow work off the reading loop. A shared dashboard's stream reads the same way,
+with its share link's token: `platform.streamSharedDashboardEvents(shareToken:)`.
+
 ### Error Handling
 
 `platform.call` throws only `PlatformError`. Branch on `code`, never on `message`. A code this
@@ -144,7 +169,8 @@ changes. To regenerate by hand:
 scripts/generate
 ```
 
-The hand-written layer is `PlatformClient.swift` and `PlatformError.swift`.
+The hand-written layer is `PlatformClient.swift`, `PlatformError.swift` and the event stream
+reader beside them.
 
 ### Checks
 
