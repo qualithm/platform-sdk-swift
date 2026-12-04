@@ -35,6 +35,7 @@ final class EventStreamConnection: NSObject, URLSessionDataDelegate, @unchecked 
   private var session: URLSession?
   private var timer: (any DispatchSourceTimer)?
   private var buffered = 0
+  private var taken = 0
   private var ended = false
 
   init(request: URLRequest, options: EventStreamOptions) {
@@ -65,8 +66,14 @@ final class EventStreamConnection: NSObject, URLSessionDataDelegate, @unchecked 
 
   /// Records that the reader took `byteCount` bytes.
   func consumed(_ byteCount: Int) {
-    lock.withLock { buffered -= byteCount }
+    lock.withLock {
+      buffered -= byteCount
+      taken += byteCount
+    }
   }
+
+  /// How many bytes the reader has taken so far.
+  var takenBytes: Int { lock.withLock { taken } }
 
   /// Stops the request; the chunks end without an error.
   func cancel() {

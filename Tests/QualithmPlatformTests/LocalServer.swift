@@ -8,22 +8,34 @@ import Foundation
 #endif
 
 /// A plain HTTP server on a loopback port, so a stream reads from a real socket. Each connection's
-/// request head is read, then `respond` writes the answer on its own thread.
+/// request head is read, then `respond` writes the answer, on the connection's own thread.
 // @unchecked Sendable: the mutable state is guarded by `lock`; the listener is set once in `init`.
 final class LocalServer: @unchecked Sendable {
   /// One accepted connection, written to by `respond`.
-  // @unchecked Sendable: `total` and `closed` are guarded by `lock`; the socket is set once.
+  // @unchecked Sendable: `total`, `closed` and `requestHead` are guarded by `lock`; the socket is
+  // set once.
   final class Connection: @unchecked Sendable {
-    /// The request head, request line to blank line.
-    let head: String
+    /// The request head, request line to blank line; empty until it has been read.
+    var head: String { lock.withLock { requestHead } }
     private let socket: Int32
     private let lock = NSLock()
     private var total = 0
+    private var requestHead = ""
     private var closed = false
 
-    init(socket: Int32, head: String) {
+    init(socket: Int32) {
       self.socket = socket
-      self.head = head
+    }
+
+    /// Reads the request head, up to its blank line.
+    func readHead() {
+      var head: [UInt8] = []
+      var byte: UInt8 = 0
+      while !head.suffix(4).elementsEqual(Array("\r\n\r\n".utf8)), recv(socket, &byte, 1, 0) == 1 {
+        head.append(byte)
+      }
+      let text = String(decoding: head, as: UTF8.self)
+      lock.withLock { requestHead = text }
     }
 
     /// The bytes written so far.
@@ -118,9 +130,12 @@ final class LocalServer: @unchecked Sendable {
           var on: Int32 = 1
           setsockopt(socket, SOL_SOCKET, SO_NOSIGPIPE, &on, socklen_t(MemoryLayout<Int32>.size))
         #endif
-        let connection = Connection(socket: socket, head: Self.readHead(socket))
+        let connection = Connection(socket: socket)
         lock.withLock { accepted.append(connection) }
-        Thread.detachNewThread { respond(connection) }
+        Thread.detachNewThread {
+          connection.readHead()
+          respond(connection)
+        }
       }
     }
   }
@@ -137,14 +152,5 @@ final class LocalServer: @unchecked Sendable {
       return accepted
     }
     connections.forEach { $0.close() }
-  }
-
-  private static func readHead(_ socket: Int32) -> String {
-    var head: [UInt8] = []
-    var byte: UInt8 = 0
-    while !head.suffix(4).elementsEqual(Array("\r\n\r\n".utf8)), recv(socket, &byte, 1, 0) == 1 {
-      head.append(byte)
-    }
-    return String(decoding: head, as: UTF8.self)
   }
 }

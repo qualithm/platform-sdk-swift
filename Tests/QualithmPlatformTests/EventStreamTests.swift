@@ -534,11 +534,15 @@ struct EventStreamTests {
 
   @Test func readsARealConnection() async throws {
     let gate = DispatchSemaphore(value: 0)
+    let timedOut = Flag()
     let server = try LocalServer { connection in
       connection.write("HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\n\r\n")
       connection.write(
         "event: sse:open\rdata: {\"ok\":true,\"sentAt\":\"2026-12-04T01:02:03.000Z\"}\r\r")
-      _ = gate.wait(timeout: .now() + .seconds(3))
+      // The reader opens the gate on the first event: a timeout means it waited for these bytes.
+      if gate.wait(timeout: .now() + .seconds(3)) == .timedOut {
+        timedOut.set()
+      }
       connection.write("\n" + Self.close)
       connection.close()
     }
@@ -546,15 +550,13 @@ struct EventStreamTests {
     var iterator = try client(server).streamEvents(teamId: Self.teamID).makeAsyncIterator()
 
     let first = try await iterator.next()
-    let writtenBeforeGate = server.connections.first?.written
     gate.signal()
 
     #expect(first?.kind == .open(StreamOpen(ok: true, sentAt: Self.time)))
     #expect(try await iterator.next()?.kind == .close(StreamClose(sentAt: Self.time)))
     let request = try #require(server.connections.first?.head)
     #expect(request.hasPrefix("GET /v1/teams/\(Self.teamID)/events HTTP/1.1\r\n"))
-    #expect(
-      writtenBeforeGate == server.connections.first.map { $0.written - Self.close.utf8.count - 1 })
+    #expect(!timedOut.isSet)
   }
 
   @Test func releasesTheConnectionAfterClose() async throws {
@@ -613,10 +615,20 @@ struct EventStreamTests {
       .respond(status: 401, contentType: "application/json"), .send(Data("{".utf8)),
     ])
     let stream = try client(script).streamEvents(teamId: Self.teamID)
+    let held = WeakConnection()
 
-    let reading = Task { () async throws -> Int in try await collect(stream).count }
-    #expect(await eventually { script.stepsPlayed == 2 })
-    try await Task.sleep(for: .milliseconds(50))
+    let reading = Task { () async throws -> Int in
+      var iterator = stream.makeAsyncIterator()
+      held.set(iterator.reader.connection)
+      var count = 0
+      while try await iterator.next() != nil {
+        count += 1
+      }
+      return count
+    }
+    // Only the error response's drain takes body bytes, so once it has taken the one sent, it's
+    // waiting for more.
+    #expect(await eventually { held.connection?.takenBytes == 1 })
     reading.cancel()
 
     #expect(try await reading.value == 0)
@@ -677,4 +689,14 @@ final class WeakConnection: @unchecked Sendable {
 
   func set(_ connection: EventStreamConnection?) { lock.withLock { value = connection } }
   var connection: EventStreamConnection? { lock.withLock { value } }
+}
+
+/// A flag set from another thread.
+// @unchecked Sendable: `value` is guarded by `lock`.
+final class Flag: @unchecked Sendable {
+  private let lock = NSLock()
+  private var value = false
+
+  func set() { lock.withLock { value = true } }
+  var isSet: Bool { lock.withLock { value } }
 }
