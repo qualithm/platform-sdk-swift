@@ -143,4 +143,13 @@ struct ServerSentEventParserTests {
       try parse(["data: 1", "23\n\n"], maxLineBytes: 8)
     }
   }
+
+  @Test func capsAFramesData() throws {
+    #expect(
+      try parse(["data: 1234\ndata: 5678\n\n"], maxLineBytes: 10)
+        == [ServerSentEvent(name: "message", data: "1234\n5678", id: nil)])
+    #expect(throws: PlatformError.transport(message: "event stream frame exceeds 10 bytes")) {
+      try parse(["data: 1234\ndata: 5678\ndata: 9\n\n"], maxLineBytes: 10)
+    }
+  }
 }

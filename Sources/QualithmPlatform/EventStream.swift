@@ -22,14 +22,18 @@ import Foundation
 /// quietly, without an error. Every other failure throws a ``PlatformError``: the API's error
 /// response, a stream that drops before `sse:close`, or one that sends nothing for 45 seconds,
 /// which is a cue to reconnect.
+///
+/// Events wait for you while you handle one, up to 4 MiB of them. A reader further behind
+/// fails with ``PlatformError/transport(message:)`` rather than buffer without limit: reconnect,
+/// and handle slow work off the reading loop.
 public struct EventStream<Kind: Sendable>: AsyncSequence, Sendable {
   /// One event and its frame's `id:`.
   public typealias Element = StreamEvent<Kind>
   /// Every failure is a ``PlatformError``.
   public typealias Failure = PlatformError
 
-  /// The request, or `nil` when the base URL doesn't parse.
-  let request: URLRequest?
+  /// The request, or why it can't be sent.
+  let request: Result<URLRequest, PlatformError>
   let options: EventStreamOptions
   let codableHelper: CodableHelper
   let decode: @Sendable (ServerSentEvent, CodableHelper) throws -> Kind
@@ -40,7 +44,7 @@ public struct EventStream<Kind: Sendable>: AsyncSequence, Sendable {
   public func makeAsyncIterator() -> Iterator {
     Iterator(
       reader: Reader(
-        connection: request.map { EventStreamConnection(request: $0, options: options) },
+        request: request.map { EventStreamConnection(request: $0, options: options) },
         codableHelper: codableHelper, decode: decode))
   }
 
@@ -74,7 +78,8 @@ public struct EventStream<Kind: Sendable>: AsyncSequence, Sendable {
 
   /// One connection's read state. A class so that releasing the iterator stops the request.
   final class Reader {
-    private let connection: EventStreamConnection?
+    let request: Result<EventStreamConnection, PlatformError>
+    var connection: EventStreamConnection? { try? request.get() }
     private let codableHelper: CodableHelper
     private let decode: @Sendable (ServerSentEvent, CodableHelper) throws -> Kind
     private var chunks: AsyncThrowingStream<EventStreamConnection.Chunk, any Error>.Iterator
@@ -85,10 +90,11 @@ public struct EventStream<Kind: Sendable>: AsyncSequence, Sendable {
     private var ended = false
 
     init(
-      connection: EventStreamConnection?, codableHelper: CodableHelper,
+      request: Result<EventStreamConnection, PlatformError>, codableHelper: CodableHelper,
       decode: @escaping @Sendable (ServerSentEvent, CodableHelper) throws -> Kind
     ) {
-      self.connection = connection
+      self.request = request
+      let connection = try? request.get()
       self.codableHelper = codableHelper
       self.decode = decode
       chunks = (connection?.chunks ?? AsyncThrowingStream { $0.finish() }).makeAsyncIterator()
@@ -106,11 +112,16 @@ public struct EventStream<Kind: Sendable>: AsyncSequence, Sendable {
       guard !ended else { return nil }
       if !started {
         started = true
-        guard let connection else {
+        guard !Task.isCancelled else {
           end()
-          throw .transport(message: "event stream url is not valid")
+          return nil
         }
-        connection.start()
+        do {
+          try request.get().start()
+        } catch {
+          end()
+          throw error
+        }
       }
       do {
         while pending.isEmpty {
@@ -124,8 +135,12 @@ public struct EventStream<Kind: Sendable>: AsyncSequence, Sendable {
           }
           switch chunk {
           case .response(let response):
-            try await accept(response, isolation: actor)
+            guard try await accept(response, isolation: actor) else {
+              end()
+              return nil
+            }
           case .data(let data):
+            connection?.consumed(data.count)
             pending += try parser.parse(data)
           }
         }
@@ -157,21 +172,29 @@ public struct EventStream<Kind: Sendable>: AsyncSequence, Sendable {
     }
 
     /// Throws the error a response carries, or a content type that isn't an event stream.
+    ///
+    /// - Returns: `false` when the reading task was cancelled while an error response was read.
     private func accept(
       _ response: URLResponse, isolation actor: isolated (any Actor)?
     )
-      async throws -> Void
+      async throws -> Bool
     {
-      guard !streaming else { return }
+      guard !streaming else { return true }
       guard let http = response as? HTTPURLResponse else {
         throw PlatformError.transport(message: "event stream got no http response")
       }
       guard (200..<300).contains(http.statusCode) else {
         var body = Data()
-        while case .data(let data)? = try? await chunks.next(isolation: actor) {
+        while body.count < Self.maxErrorBodyBytes,
+          case .data(let data)? = try? await chunks.next(isolation: actor)
+        {
+          connection?.consumed(data.count)
           body += data
         }
-        throw PlatformError.from(status: http.statusCode, body: body)
+        if Task.isCancelled {
+          return false
+        }
+        throw PlatformError.from(status: http.statusCode, body: body.prefix(Self.maxErrorBodyBytes))
       }
       let type = http.value(forHTTPHeaderField: "Content-Type")?
         .split(separator: ";", maxSplits: 1).first?
@@ -181,7 +204,11 @@ public struct EventStream<Kind: Sendable>: AsyncSequence, Sendable {
           message: "event stream answered with \(type ?? "no content type")")
       }
       streaming = true
+      return true
     }
+
+    /// The most of an error response read for its envelope.
+    private static var maxErrorBodyBytes: Int { 64 << 10 }
 
     private func end() {
       ended = true

@@ -106,7 +106,6 @@ for try await event in platform.streamEvents(teamId: teamId) {
   switch event.kind {
   case .deviceState(let change): print("\(change.deviceId) online: \(change.online)")
   case .automationRun(let run): print("\(run.automationId): \(run.status)")
-  case .gap: break  // events were missed: re-read the state you show
   default: break
   }
 }
@@ -114,8 +113,9 @@ for try await event in platform.streamEvents(teamId: teamId) {
 
 The stream doesn't reconnect. It ends after `sse:close`: open a new one, unless an `sse:error` came
 first. A stream that drops before `sse:close`, or goes silent for 45 seconds, throws a
-`PlatformError.transport`: reconnect then too. A shared dashboard's stream reads the same way, with
-its share link's token: `platform.streamSharedDashboardEvents(shareToken:)`.
+`PlatformError.transport`: reconnect then too. A reader more than 4 MiB of events behind fails the
+same way, so handle slow work off the reading loop. A shared dashboard's stream reads the same way,
+with its share link's token: `platform.streamSharedDashboardEvents(shareToken:)`.
 
 ### Error Handling
 

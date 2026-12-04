@@ -94,31 +94,43 @@ public struct PlatformClient: Sendable {
   ///
   /// - Parameter shareToken: The share link's token, sent as `Authorization: Share <token>` on
   ///   this stream's request only.
-  /// - Returns: The stream; iterating it sends the request.
+  /// - Returns: The stream; iterating it sends the request. A token holding a line break fails the
+  ///   first read with ``PlatformError/transport(message:)`` and sends nothing.
   public func streamSharedDashboardEvents(shareToken: String) -> EventStream<SharedDashboardEvent> {
     var headers = configuration.customHeaders
     for name in headers.keys where name.lowercased() == "authorization" {
       headers[name] = nil
     }
     headers["Authorization"] = "Share \(shareToken)"
-    return stream(path: "/v1/shared/dashboard/events", headers: headers) {
+    // A line break would end the header early and add headers of its own.
+    let invalid = shareToken.contains { $0 == "\r" || $0 == "\n" || $0 == "\r\n" || $0 == "\0" }
+    return stream(
+      path: "/v1/shared/dashboard/events", headers: headers,
+      refusal: invalid ? .transport(message: "share token is not valid") : nil
+    ) {
       try SharedDashboardEvent.decode($0, with: $1)
     }
   }
 
+  /// Builds a stream's request; a `refusal`, or a base URL that doesn't parse, fails its first
+  /// read without sending anything.
   private func stream<Kind>(
-    path: String, headers: [String: String],
+    path: String, headers: [String: String], refusal: PlatformError? = nil,
     decode: @escaping @Sendable (ServerSentEvent, CodableHelper) throws -> Kind
   ) -> EventStream<Kind> {
-    // A malformed base URL fails the first read, as a refused connection would.
-    let request = URL(string: configuration.basePath + path).map { url in
-      var request = URLRequest(url: url)
+    let request: Result<URLRequest, PlatformError>
+    if let refusal {
+      request = .failure(refusal)
+    } else if let url = URL(string: configuration.basePath + path) {
+      var built = URLRequest(url: url)
       for (name, value) in headers {
-        request.setValue(value, forHTTPHeaderField: name)
+        built.setValue(value, forHTTPHeaderField: name)
       }
-      request.setValue("text/event-stream", forHTTPHeaderField: "Accept")
-      request.setValue("no-cache", forHTTPHeaderField: "Cache-Control")
-      return request
+      built.setValue("text/event-stream", forHTTPHeaderField: "Accept")
+      built.setValue("no-cache", forHTTPHeaderField: "Cache-Control")
+      request = .success(built)
+    } else {
+      request = .failure(.transport(message: "event stream url is not valid"))
     }
     return EventStream(
       request: request, options: streamOptions, codableHelper: configuration.codableHelper,

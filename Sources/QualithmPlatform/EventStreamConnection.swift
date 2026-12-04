@@ -11,6 +11,10 @@ import Foundation
 /// It fails with ``PlatformError/transport(message:)`` when nothing arrives for `idleTimeout`,
 /// whether waiting for the response or for the next bytes, and refuses redirects, so the request's
 /// `Authorization` header never reaches another URL.
+///
+/// A reader that falls more than `maxBufferedBytes` behind fails the stream rather than buffer
+/// without limit. It doesn't suspend the task instead: Foundation on Linux ignores a suspend
+/// mid-response, or delivers the body out of order after resuming.
 // @unchecked Sendable: the mutable state is guarded by `lock`, and the continuation is thread-safe.
 final class EventStreamConnection: NSObject, URLSessionDataDelegate, @unchecked Sendable {
   /// One step of the response.
@@ -30,6 +34,7 @@ final class EventStreamConnection: NSObject, URLSessionDataDelegate, @unchecked 
   private let lock = NSLock()
   private var session: URLSession?
   private var timer: (any DispatchSourceTimer)?
+  private var buffered = 0
   private var ended = false
 
   init(request: URLRequest, options: EventStreamOptions) {
@@ -42,13 +47,13 @@ final class EventStreamConnection: NSObject, URLSessionDataDelegate, @unchecked 
 
   /// Sends the request.
   func start() {
-    let configuration = options.makeSessionConfiguration()
-    // Above the idle timeout, so this connection's own timer reports a silent stream.
-    configuration.timeoutIntervalForRequest = options.idleTimeoutSeconds + 15
-    let timer = DispatchSource.makeTimerSource(queue: timerQueue)
-    timer.setEventHandler { [weak self] in self?.expire() }
     lock.withLock {
       guard !ended else { return }
+      let configuration = options.makeSessionConfiguration()
+      // Above the idle timeout, so this connection's own timer reports a silent stream.
+      configuration.timeoutIntervalForRequest = options.idleTimeoutSeconds + 15
+      let timer = DispatchSource.makeTimerSource(queue: timerQueue)
+      timer.setEventHandler { [weak self] in self?.expire() }
       let session = URLSession(configuration: configuration, delegate: self, delegateQueue: nil)
       self.session = session
       self.timer = timer
@@ -56,6 +61,11 @@ final class EventStreamConnection: NSObject, URLSessionDataDelegate, @unchecked 
       timer.activate()
       session.dataTask(with: request).resume()
     }
+  }
+
+  /// Records that the reader took `byteCount` bytes.
+  func consumed(_ byteCount: Int) {
+    lock.withLock { buffered -= byteCount }
   }
 
   /// Stops the request; the chunks end without an error.
@@ -74,7 +84,13 @@ final class EventStreamConnection: NSObject, URLSessionDataDelegate, @unchecked 
   }
 
   func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive data: Data) {
-    if rearm() {
+    let behind = lock.withLock {
+      buffered += data.count
+      return buffered > options.maxBufferedBytes
+    }
+    if behind {
+      finish(throwing: .transport(message: "event stream consumer fell behind"))
+    } else if rearm() {
       continuation.yield(.data(data))
     }
   }

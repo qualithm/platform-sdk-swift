@@ -475,6 +475,189 @@ struct EventStreamTests {
     #expect(error == .transport(message: "event stream url is not valid"))
   }
 
+  /// A client whose streams connect to `server` over a real socket.
+  func client(_ server: LocalServer, idleTimeout: Duration = .seconds(5)) throws -> PlatformClient {
+    var platform = try PlatformClient(
+      token: "qm_tok_test", baseURL: server.baseURL, environment: [:])
+    platform.streamOptions.idleTimeout = idleTimeout
+    return platform
+  }
+
+  /// Polls `condition` for at most two seconds.
+  func eventually(_ condition: () -> Bool) async -> Bool {
+    for _ in 0..<200 where !condition() {
+      try? await Task.sleep(for: .milliseconds(10))
+    }
+    return condition()
+  }
+
+  @Test func failsAReaderThatFallsBehind() async throws {
+    let comments = Data((": " + String(repeating: "x", count: (40 << 10) - 3) + "\n").utf8)
+    let gate = DispatchSemaphore(value: 0)
+    let script = Script([
+      .respond(status: 200, contentType: "text/event-stream"), .send(Data(Self.open.utf8)),
+      .wait(gate, timeout: .seconds(3)), .send(comments), .send(comments),
+      .send(Data(Self.close.utf8)),
+    ])
+    var platform = try client(script)
+    platform.streamOptions.maxBufferedBytes = 64 << 10
+    var iterator = platform.streamEvents(teamId: Self.teamID).makeAsyncIterator()
+
+    #expect(try await iterator.next()?.kind == .open(StreamOpen(ok: true, sentAt: Self.time)))
+    gate.signal()
+    // Hold off reading until the comments have failed the stream.
+    #expect(await eventually { script.stopped })
+
+    await #expect(throws: PlatformError.transport(message: "event stream consumer fell behind")) {
+      _ = try await iterator.next()
+    }
+    #expect(try await iterator.next() == nil)
+  }
+
+  @Test func refusesARedirect() async throws {
+    let elsewhere = try LocalServer { $0.close() }
+    defer { elsewhere.stop() }
+    let target = elsewhere.baseURL
+    let server = try LocalServer { connection in
+      connection.write(
+        "HTTP/1.1 302 Found\r\nLocation: \(target)/v1/teams/x/events\r\nContent-Length: 0\r\n\r\n")
+      connection.close()
+    }
+    defer { server.stop() }
+
+    let error = await failure(try client(server).streamEvents(teamId: Self.teamID))
+
+    #expect(error == .api(status: 302, code: .unknown, message: "request failed with status 302"))
+    #expect(server.connections.first?.head.contains("Authorization: Bearer qm_tok_test") == true)
+    #expect(elsewhere.connections.isEmpty)
+  }
+
+  @Test func readsARealConnection() async throws {
+    let gate = DispatchSemaphore(value: 0)
+    let server = try LocalServer { connection in
+      connection.write("HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\n\r\n")
+      connection.write(
+        "event: sse:open\rdata: {\"ok\":true,\"sentAt\":\"2026-12-04T01:02:03.000Z\"}\r\r")
+      _ = gate.wait(timeout: .now() + .seconds(3))
+      connection.write("\n" + Self.close)
+      connection.close()
+    }
+    defer { server.stop() }
+    var iterator = try client(server).streamEvents(teamId: Self.teamID).makeAsyncIterator()
+
+    let first = try await iterator.next()
+    let writtenBeforeGate = server.connections.first?.written
+    gate.signal()
+
+    #expect(first?.kind == .open(StreamOpen(ok: true, sentAt: Self.time)))
+    #expect(try await iterator.next()?.kind == .close(StreamClose(sentAt: Self.time)))
+    let request = try #require(server.connections.first?.head)
+    #expect(request.hasPrefix("GET /v1/teams/\(Self.teamID)/events HTTP/1.1\r\n"))
+    #expect(
+      writtenBeforeGate == server.connections.first.map { $0.written - Self.close.utf8.count - 1 })
+  }
+
+  @Test func releasesTheConnectionAfterClose() async throws {
+    let script = Script(body: Self.open + Self.close)
+    weak var connection: EventStreamConnection?
+    do {
+      var iterator = try client(script).streamEvents(teamId: Self.teamID).makeAsyncIterator()
+      connection = iterator.reader.connection
+      while try await iterator.next() != nil {}
+    }
+    #expect(await eventually { connection == nil })
+  }
+
+  @Test func releasesTheConnectionWhenLeftEarly() async throws {
+    let script = Script([
+      .respond(status: 200, contentType: "text/event-stream"), .send(Data(Self.open.utf8)),
+    ])
+    weak var connection: EventStreamConnection?
+    do {
+      var iterator = try client(script).streamEvents(teamId: Self.teamID).makeAsyncIterator()
+      connection = iterator.reader.connection
+      _ = try await iterator.next()
+    }
+    #expect(await eventually { connection == nil })
+    #expect(await script.waitUntilStopped())
+  }
+
+  @Test func releasesTheConnectionWhenCancelled() async throws {
+    let script = Script([
+      .respond(status: 200, contentType: "text/event-stream"), .send(Data(Self.open.utf8)),
+    ])
+    let stream = try client(script).streamEvents(teamId: Self.teamID)
+    let held = WeakConnection()
+    let (received, signal) = AsyncStream.makeStream(of: Void.self)
+
+    let reading = Task { () async throws -> Int in
+      var iterator = stream.makeAsyncIterator()
+      held.set(iterator.reader.connection)
+      var count = 0
+      while try await iterator.next() != nil {
+        count += 1
+        signal.yield()
+      }
+      return count
+    }
+    var signals = received.makeAsyncIterator()
+    _ = await signals.next()
+    reading.cancel()
+
+    #expect(try await reading.value == 1)
+    #expect(await eventually { held.connection == nil })
+  }
+
+  @Test func endsQuietlyWhenCancelledWhileReadingAnErrorResponse() async throws {
+    let script = Script([
+      .respond(status: 401, contentType: "application/json"), .send(Data("{".utf8)),
+    ])
+    let stream = try client(script).streamEvents(teamId: Self.teamID)
+
+    let reading = Task { () async throws -> Int in try await collect(stream).count }
+    #expect(await eventually { script.stepsPlayed == 2 })
+    try await Task.sleep(for: .milliseconds(50))
+    reading.cancel()
+
+    #expect(try await reading.value == 0)
+  }
+
+  @Test func readsAtMost64KiBOfAnErrorResponse() async throws {
+    let padding = String(repeating: "a", count: 70 << 10)
+    let body = #"{"padding":"\#(padding)","message":"boom","code":"internal_error"}"#
+    let script = Script([
+      .respond(status: 500, contentType: "application/json"), .send(Data(body.utf8)), .finish,
+    ])
+
+    let error = await failure(try client(script).streamEvents(teamId: Self.teamID))
+
+    #expect(error == .api(status: 500, code: .unknown, message: "request failed with status 500"))
+  }
+
+  @Test func refusesAShareTokenWithALineBreak() async throws {
+    let script = Script(body: Self.open + Self.close)
+    let platform = try client(script)
+
+    for token in ["shr_a\r\nX-Evil: 1", "shr_a\nb", "shr_a\rb"] {
+      let error = await failure(platform.streamSharedDashboardEvents(shareToken: token))
+      #expect(error == .transport(message: "share token is not valid"))
+    }
+    #expect(script.requests.isEmpty)
+  }
+
+  @Test func sendsNothingWhenAlreadyCancelled() async throws {
+    let script = Script(body: Self.open + Self.close)
+    let stream = try client(script).streamEvents(teamId: Self.teamID)
+
+    let reading = Task { () async throws -> Int in
+      withUnsafeCurrentTask { $0?.cancel() }
+      return try await collect(stream).count
+    }
+
+    #expect(try await reading.value == 0)
+    #expect(script.requests.isEmpty)
+  }
+
   @Test func describesTheIdleTimeout() {
     #expect(EventStreamOptions().idleTimeoutDescription == "45s")
     #expect(EventStreamOptions().idleTimeoutSeconds == 45)
@@ -484,4 +667,14 @@ struct EventStreamTests {
     #expect(StreamError(status: 401, message: "", code: "unauthorized").errorCode == .unauthorized)
     #expect(StreamError(status: 500, message: "", code: "brand_new").errorCode == .unknown)
   }
+}
+
+/// Holds a connection weakly, across tasks.
+// @unchecked Sendable: `value` is guarded by `lock`.
+final class WeakConnection: @unchecked Sendable {
+  private let lock = NSLock()
+  private weak var value: EventStreamConnection?
+
+  func set(_ connection: EventStreamConnection?) { lock.withLock { value = connection } }
+  var connection: EventStreamConnection? { lock.withLock { value } }
 }

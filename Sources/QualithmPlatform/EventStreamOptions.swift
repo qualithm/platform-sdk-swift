@@ -12,6 +12,9 @@ struct EventStreamOptions: Sendable {
 
   /// How long a stream may wait for its response, or for its next bytes, before it fails.
   var idleTimeout = defaultIdleTimeout
+  /// How many delivered bytes may wait unread before the stream fails: room for a few lines of
+  /// the longest length.
+  var maxBufferedBytes = 4 << 20
   /// The session configuration each stream connects with.
   var makeSessionConfiguration: @Sendable () -> URLSessionConfiguration = {
     let configuration = URLSessionConfiguration.ephemeral

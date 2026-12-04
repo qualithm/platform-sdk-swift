@@ -1,9 +1,10 @@
 /// Splits a Server-Sent Events body into frames as its bytes arrive, per the WHATWG parsing rules: a
 /// leading BOM is dropped; lines end in CRLF, LF or CR; a blank line dispatches; `:` starts a
 /// comment; one space after a field's colon is dropped; a frame with no `data:` line is dropped, as
-/// is a frame the body ends before dispatching. A line longer than `maxLineBytes` fails the stream.
+/// is a frame the body ends before dispatching. A line, or a frame's data, longer than
+/// `maxLineBytes` fails the stream.
 struct ServerSentEventParser {
-  /// The longest line a stream may send, in bytes.
+  /// The longest line, and the most data in one frame, a stream may send, in bytes.
   static let defaultMaxLineBytes = 1 << 20
 
   private static let bom: [UInt8] = [0xEF, 0xBB, 0xBF]
@@ -64,12 +65,12 @@ struct ServerSentEventParser {
     case Self.cr:
       // A CR ends the line now; the next byte decides only whether it was a CRLF.
       afterCR = true
-      endLine(into: &events)
+      try endLine(into: &events)
     case Self.lf:
       if afterCR {
         afterCR = false
       } else {
-        endLine(into: &events)
+        try endLine(into: &events)
       }
     default:
       afterCR = false
@@ -80,7 +81,7 @@ struct ServerSentEventParser {
     }
   }
 
-  private mutating func endLine(into events: inout [ServerSentEvent]) {
+  private mutating func endLine(into events: inout [ServerSentEvent]) throws(PlatformError) {
     let text = String(decoding: line, as: UTF8.self)
     line.removeAll(keepingCapacity: true)
     if text.isEmpty {
@@ -112,6 +113,9 @@ struct ServerSentEventParser {
     case "event":
       name = String(value)
     case "data":
+      guard data.utf8.count + value.utf8.count + (hasData ? 1 : 0) <= maxLineBytes else {
+        throw .transport(message: "event stream frame exceeds \(maxLineBytes) bytes")
+      }
       if hasData {
         data += "\n"
       }
