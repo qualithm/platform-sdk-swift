@@ -535,23 +535,24 @@ open class DashboardsAPI {
      Stream a shared dashboard's live events
      
      - parameter apiConfiguration: The configuration for the http request.
+     - returns: StreamSharedDashboardEvents200Response
      */
-    open class func streamSharedDashboardEvents(apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) async throws(ErrorResponse) {
+    open class func streamSharedDashboardEvents(apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) async throws(ErrorResponse) -> StreamSharedDashboardEvents200Response {
         return try await streamSharedDashboardEventsWithRequestBuilder(apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
      Stream a shared dashboard's live events
      - GET /v1/shared/dashboard/events
-     - `device.state` for the dashboard's devices, with only the metrics its widgets read, and `automation.run` for its automations, with only the status and times. A link that stops resolving ends the stream with `sse:error`, and every stream ends within an hour: reconnect on `sse:close`.
+     - `device.state` for the dashboard's devices, with only the metrics its widgets read, and `automation.run` for its automations, with only the status and times. The SSE `id:` field restarts at 1 on each connection and carries no replay: a request with `Last-Event-ID` gets `sse:gap` right after `sse:open`, so re-read the dashboard. A link that stops resolving ends the stream with `sse:error`, and every stream ends within an hour: reconnect on `sse:close`.
      - API Key:
        - type: apiKey Authorization (HEADER)
        - name: shareToken
      - responseHeaders: [Request-Id(String), RateLimit(String), RateLimit-Policy(String)]
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<Void> 
+     - returns: RequestBuilder<StreamSharedDashboardEvents200Response> 
      */
-    open class func streamSharedDashboardEventsWithRequestBuilder(apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) -> RequestBuilder<Void> {
+    open class func streamSharedDashboardEventsWithRequestBuilder(apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) -> RequestBuilder<StreamSharedDashboardEvents200Response> {
         let localVariablePath = "/v1/shared/dashboard/events"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters: [String: any Sendable]? = nil
@@ -564,7 +565,7 @@ open class DashboardsAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<Void>.Type = apiConfiguration.requestBuilderFactory.getNonDecodableBuilder()
+        let localVariableRequestBuilder: RequestBuilder<StreamSharedDashboardEvents200Response>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
