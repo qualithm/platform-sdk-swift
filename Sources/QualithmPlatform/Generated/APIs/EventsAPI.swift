@@ -15,23 +15,25 @@ open class EventsAPI {
      
      - parameter teamId: (path) The team the request acts on 
      - parameter apiConfiguration: The configuration for the http request.
+     - returns: StreamEvents200Response
      */
-    open class func streamEvents(teamId: String, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) async throws(ErrorResponse) {
+    open class func streamEvents(teamId: String, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) async throws(ErrorResponse) -> StreamEvents200Response {
         return try await streamEventsWithRequestBuilder(teamId: teamId, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
      Stream the team's live events
      - GET /v1/teams/{teamId}/events
+     - Each `device.state` and `automation.run` as it happens, with `sse:*` events that run the stream. The SSE `id:` field numbers one connection's events, restarts at 1 on each connection and carries no replay: a request with `Last-Event-ID` gets `sse:gap` right after `sse:open`, since events may have been missed, so re-read the state you show. Within 2 hours, at a point spread over the last 12 minutes, the stream sends `sse:rotate` and closes 30 seconds later; a revoked credential ends it with `sse:error`. Every stream ends with `sse:close`: reconnect.
      - Bearer Token:
        - type: http
        - name: apiToken
      - responseHeaders: [Request-Id(String), RateLimit(String), RateLimit-Policy(String)]
      - parameter teamId: (path) The team the request acts on 
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<Void> 
+     - returns: RequestBuilder<StreamEvents200Response> 
      */
-    open class func streamEventsWithRequestBuilder(teamId: String, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) -> RequestBuilder<Void> {
+    open class func streamEventsWithRequestBuilder(teamId: String, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) -> RequestBuilder<StreamEvents200Response> {
         var localVariablePath = "/v1/teams/{teamId}/events"
         let teamIdPreEscape = "\(APIHelper.mapValueToPathItem(teamId))"
         let teamIdPostEscape = teamIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -47,7 +49,7 @@ open class EventsAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<Void>.Type = apiConfiguration.requestBuilderFactory.getNonDecodableBuilder()
+        let localVariableRequestBuilder: RequestBuilder<StreamEvents200Response>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
