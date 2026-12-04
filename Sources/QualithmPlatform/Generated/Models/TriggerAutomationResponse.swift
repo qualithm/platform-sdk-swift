@@ -10,9 +10,9 @@ import Foundation
 
 public struct TriggerAutomationResponse: Sendable, Codable, Hashable {
 
-    public var data: TriggerAutomationResponseData
+    public var data: CreateAutomationRunResponseData
 
-    public init(data: TriggerAutomationResponseData) {
+    public init(data: CreateAutomationRunResponseData) {
         self.data = data
     }
 
