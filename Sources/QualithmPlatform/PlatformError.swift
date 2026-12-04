@@ -49,12 +49,17 @@ public enum PlatformError: Error, Sendable, Equatable {
     guard let http = response as? HTTPURLResponse, !(200..<300).contains(http.statusCode) else {
       return .transport(message: "request failed: \(String(describing: underlying).lowercased())")
     }
-    let envelope = data.flatMap { try? JSONDecoder().decode(Envelope.self, from: $0) }
+    return from(status: http.statusCode, body: data)
+  }
+
+  /// Builds the error for a non-2xx response, reading the `{ message, code }` envelope from its
+  /// body.
+  static func from(status: Int, body: Data?) -> PlatformError {
+    let envelope = body.flatMap { try? JSONDecoder().decode(Envelope.self, from: $0) }
     let message =
       envelope?.message.flatMap { $0.isEmpty ? nil : $0 }
-      ?? "request failed with status \(http.statusCode)"
-    return .api(
-      status: http.statusCode, code: envelope?.code ?? .unknown, message: message)
+      ?? "request failed with status \(status)"
+    return .api(status: status, code: envelope?.code ?? .unknown, message: message)
   }
 
   private struct Envelope: Decodable {
