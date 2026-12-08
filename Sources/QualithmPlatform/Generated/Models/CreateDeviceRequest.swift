@@ -8,19 +8,27 @@
 
 import Foundation
 
-/** The scope to create it in */
+/** The device to create */
 public struct CreateDeviceRequest: Sendable, Codable, Hashable {
 
     public static let scopeIdRule = StringRule(minLength: nil, maxLength: nil, pattern: "^(?:scp_(?:defraa|sgsina|usnyca)_|scp_|spc_)[0-9A-HJKMNP-TV-Z]{26}$")
-    /** A scope ID: `scp_<zone>_…`; also accepts the legacy `spc_…` */
+    /** The scope to create it in */
     public var scopeId: String
+    /** Unique among the scope's live devices; an empty name is refused. Defaults to `Device <id suffix>` */
+    public var name: String?
+    /** At most 32, each 1 to 64 characters after trimming. Stored lowercased */
+    public var tags: [String]?
 
-    public init(scopeId: String) {
+    public init(scopeId: String, name: String? = nil, tags: [String]? = nil) {
         self.scopeId = scopeId
+        self.name = name
+        self.tags = tags
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case scopeId
+        case name
+        case tags
     }
 
     // Encodable protocol methods
@@ -28,6 +36,8 @@ public struct CreateDeviceRequest: Sendable, Codable, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(scopeId, forKey: .scopeId)
+        try container.encodeIfPresent(name, forKey: .name)
+        try container.encodeIfPresent(tags, forKey: .tags)
     }
 }
 
