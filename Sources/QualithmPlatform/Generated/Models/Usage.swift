@@ -24,18 +24,20 @@ public struct Usage: Sendable, Codable, Hashable {
     /** The month usage counts over: `YYYY-MM`, UTC */
     public var month: String
     public var limitGrace: BillingSummaryLimitGrace?
+    public var trial: BillingSummaryTrial?
     public var limits: BillingSummaryLimits
     public var usage: BillingSummaryUsage
     public var overage: BillingSummaryOverage
     public var paymentFailed: UsagePaymentFailed?
     public var connectedDevices: UsageConnectedDevices?
 
-    public init(deviceTotal: Int64, scopeTotal: Int64, tier: Tier, month: String, limitGrace: BillingSummaryLimitGrace?, limits: BillingSummaryLimits, usage: BillingSummaryUsage, overage: BillingSummaryOverage, paymentFailed: UsagePaymentFailed?, connectedDevices: UsageConnectedDevices?) {
+    public init(deviceTotal: Int64, scopeTotal: Int64, tier: Tier, month: String, limitGrace: BillingSummaryLimitGrace?, trial: BillingSummaryTrial?, limits: BillingSummaryLimits, usage: BillingSummaryUsage, overage: BillingSummaryOverage, paymentFailed: UsagePaymentFailed?, connectedDevices: UsageConnectedDevices?) {
         self.deviceTotal = deviceTotal
         self.scopeTotal = scopeTotal
         self.tier = tier
         self.month = month
         self.limitGrace = limitGrace
+        self.trial = trial
         self.limits = limits
         self.usage = usage
         self.overage = overage
@@ -49,6 +51,7 @@ public struct Usage: Sendable, Codable, Hashable {
         case tier
         case month
         case limitGrace
+        case trial
         case limits
         case usage
         case overage
@@ -65,6 +68,7 @@ public struct Usage: Sendable, Codable, Hashable {
         try container.encode(tier, forKey: .tier)
         try container.encode(month, forKey: .month)
         try container.encode(limitGrace, forKey: .limitGrace)
+        try container.encode(trial, forKey: .trial)
         try container.encode(limits, forKey: .limits)
         try container.encode(usage, forKey: .usage)
         try container.encode(overage, forKey: .overage)
