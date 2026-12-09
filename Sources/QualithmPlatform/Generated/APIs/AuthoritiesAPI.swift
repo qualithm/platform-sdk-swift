@@ -72,6 +72,7 @@ open class AuthoritiesAPI {
     /**
      Revoke a certificate authority and every credential it issued
      - DELETE /v1/teams/{teamId}/authorities/{authorityId}
+     - The authority stops issuing and authenticating at once, and live sessions on its credentials end within minutes. Where a zone can't confirm its credentials are revoked yet, the platform retries until it does: until then the authority stays in `listAuthorities` with status `revoked`, and leaves it once every zone has.
      - Bearer Token:
        - type: http
        - name: apiToken
