@@ -22,6 +22,7 @@ public struct BillingSummary: Sendable, Codable, Hashable {
     /** The month usage counts over: `YYYY-MM`, UTC */
     public var month: String
     public var limitGrace: BillingSummaryLimitGrace?
+    public var trial: BillingSummaryTrial?
     public var limits: BillingSummaryLimits
     public var usage: BillingSummaryUsage
     public var overage: BillingSummaryOverage
@@ -34,10 +35,11 @@ public struct BillingSummary: Sendable, Codable, Hashable {
     public var slaCredit: BillingSummarySlaCredit?
     public var cheaperPlan: BillingSummaryCheaperPlan?
 
-    public init(tier: Tier, month: String, limitGrace: BillingSummaryLimitGrace?, limits: BillingSummaryLimits, usage: BillingSummaryUsage, overage: BillingSummaryOverage, monthlyTotal: Money, upcomingInvoice: BillingSummaryUpcomingInvoice?, estimated: Bool, cancellation: BillingSummaryCancellation?, slaCredit: BillingSummarySlaCredit?, cheaperPlan: BillingSummaryCheaperPlan?) {
+    public init(tier: Tier, month: String, limitGrace: BillingSummaryLimitGrace?, trial: BillingSummaryTrial?, limits: BillingSummaryLimits, usage: BillingSummaryUsage, overage: BillingSummaryOverage, monthlyTotal: Money, upcomingInvoice: BillingSummaryUpcomingInvoice?, estimated: Bool, cancellation: BillingSummaryCancellation?, slaCredit: BillingSummarySlaCredit?, cheaperPlan: BillingSummaryCheaperPlan?) {
         self.tier = tier
         self.month = month
         self.limitGrace = limitGrace
+        self.trial = trial
         self.limits = limits
         self.usage = usage
         self.overage = overage
@@ -53,6 +55,7 @@ public struct BillingSummary: Sendable, Codable, Hashable {
         case tier
         case month
         case limitGrace
+        case trial
         case limits
         case usage
         case overage
@@ -71,6 +74,7 @@ public struct BillingSummary: Sendable, Codable, Hashable {
         try container.encode(tier, forKey: .tier)
         try container.encode(month, forKey: .month)
         try container.encode(limitGrace, forKey: .limitGrace)
+        try container.encode(trial, forKey: .trial)
         try container.encode(limits, forKey: .limits)
         try container.encode(usage, forKey: .usage)
         try container.encode(overage, forKey: .overage)
