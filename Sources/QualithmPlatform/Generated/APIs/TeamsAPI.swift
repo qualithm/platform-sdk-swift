@@ -24,6 +24,7 @@ open class TeamsAPI {
     /**
      Delete the team with its scopes, devices and memberships
      - DELETE /v1/teams/{teamId}
+     - Every device credential of the team is revoked, and its devices' live sessions end.
      - Bearer Token:
        - type: http
        - name: apiToken

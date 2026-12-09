@@ -12,26 +12,21 @@ public struct CreateAuthorityRequest: Sendable, Codable, Hashable {
 
     public enum Kind: String, Sendable, Codable, CaseIterable, CaseIterableDefaultsLast {
         case platform = "platform"
-        case byo = "byo"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     /** 1 to 64 characters */
     public var name: String
-    /** `platform` generates a managed CA; `byo` registers the team's own */
+    /** `platform`: Qualithm generates the CA and holds its key */
     public var kind: Kind
-    /** The CA certificate, required for `byo` */
-    public var certificatePem: String?
 
-    public init(name: String, kind: Kind, certificatePem: String? = nil) {
+    public init(name: String, kind: Kind) {
         self.name = name
         self.kind = kind
-        self.certificatePem = certificatePem
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case name
         case kind
-        case certificatePem
     }
 
     // Encodable protocol methods
@@ -40,7 +35,6 @@ public struct CreateAuthorityRequest: Sendable, Codable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encode(kind, forKey: .kind)
-        try container.encodeIfPresent(certificatePem, forKey: .certificatePem)
     }
 }
 

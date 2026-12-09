@@ -8,7 +8,7 @@
 
 import Foundation
 
-/** A certificate authority device certificates chain to: platform-managed or brought by the team. */
+/** A certificate authority device certificates chain to. */
 public struct Authority: Sendable, Codable, Hashable {
 
     public enum Kind: String, Sendable, Codable, CaseIterable, CaseIterableDefaultsLast {
@@ -28,17 +28,21 @@ public struct Authority: Sendable, Codable, Hashable {
     /** A team ID: `tem_…`; also accepts the legacy `tm_…` */
     public var teamId: String
     public var name: String
+    /** `byo` is withdrawn: no new one can be created, but one stored before then is still listed */
     public var kind: Kind
     public var certificatePem: String?
     /** SHA-256 of the CA certificate */
     public var fingerprint: String?
+    /** `revoked`: the authority no longer issues or authenticates. It stays listed only while `revocationPending` is true. */
     public var status: Status
+    /** Whether a zone has yet to confirm the credentials this revoked authority issued are revoked. The platform retries until every zone does, then the authority leaves the list. */
+    public var revocationPending: Bool
     /** UTC time, RFC 3339 */
     public var createdAt: Date
     /** UTC time, RFC 3339 */
     public var updatedAt: Date
 
-    public init(id: String, teamId: String, name: String, kind: Kind, certificatePem: String?, fingerprint: String?, status: Status, createdAt: Date, updatedAt: Date) {
+    public init(id: String, teamId: String, name: String, kind: Kind, certificatePem: String?, fingerprint: String?, status: Status, revocationPending: Bool, createdAt: Date, updatedAt: Date) {
         self.id = id
         self.teamId = teamId
         self.name = name
@@ -46,6 +50,7 @@ public struct Authority: Sendable, Codable, Hashable {
         self.certificatePem = certificatePem
         self.fingerprint = fingerprint
         self.status = status
+        self.revocationPending = revocationPending
         self.createdAt = createdAt
         self.updatedAt = updatedAt
     }
@@ -58,6 +63,7 @@ public struct Authority: Sendable, Codable, Hashable {
         case certificatePem
         case fingerprint
         case status
+        case revocationPending
         case createdAt
         case updatedAt
     }
@@ -73,6 +79,7 @@ public struct Authority: Sendable, Codable, Hashable {
         try container.encode(certificatePem, forKey: .certificatePem)
         try container.encode(fingerprint, forKey: .fingerprint)
         try container.encode(status, forKey: .status)
+        try container.encode(revocationPending, forKey: .revocationPending)
         try container.encode(createdAt, forKey: .createdAt)
         try container.encode(updatedAt, forKey: .updatedAt)
     }
