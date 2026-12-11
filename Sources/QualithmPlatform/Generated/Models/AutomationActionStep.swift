@@ -23,10 +23,9 @@ public struct AutomationActionStep: Sendable, Codable, Hashable {
     }
     public var kind: Kind
     public var type: ModelType
-    /** The trigger or step's own settings, shaped by its type */
-    public var config: [String: JSONValue?]
+    public var config: AutomationActionStepConfig
 
-    public init(kind: Kind, type: ModelType, config: [String: JSONValue?]) {
+    public init(kind: Kind, type: ModelType, config: AutomationActionStepConfig) {
         self.kind = kind
         self.type = type
         self.config = config
