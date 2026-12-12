@@ -73,7 +73,7 @@ open class MembersAPI {
     /**
      Remove a member from the team
      - DELETE /v1/teams/{teamId}/members/{memberId}
-     - A viewer can remove only themselves; a manager only viewers and themselves.
+     - A viewer can remove only themselves; a manager only viewers and themselves. An API token or OAuth access token with a role ceiling acts at the lower of that ceiling and the member's role, and at viewer it cannot remove any member, its own included: leave the team from the app instead.
      - Bearer Token:
        - type: http
        - name: apiToken
