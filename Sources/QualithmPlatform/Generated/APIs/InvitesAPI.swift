@@ -117,7 +117,7 @@ open class InvitesAPI {
     /**
      Withdraw a pending invite
      - DELETE /v1/teams/{teamId}/invites/{inviteId}
-     - Its link stops working at once.
+     - Its link stops working at once. Only an owner can withdraw an owner invite.
      - Bearer Token:
        - type: http
        - name: apiToken
@@ -261,7 +261,7 @@ open class InvitesAPI {
     /**
      Mail a pending invite again
      - POST /v1/teams/{teamId}/invites/{inviteId}/resend
-     - Issues a new link, which expires 7 days from now; the old link stops working. An expired invite can be resent until it is cleared.
+     - Issues a new link, which expires 7 days from now; the old link stops working. An expired invite can be resent until it is cleared. Only an owner can resend an owner invite.
      - Bearer Token:
        - type: http
        - name: apiToken
