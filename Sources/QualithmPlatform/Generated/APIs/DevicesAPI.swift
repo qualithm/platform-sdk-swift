@@ -26,6 +26,7 @@ open class DevicesAPI {
     /**
      Create a device in a scope
      - POST /v1/teams/{teamId}/devices
+     - `409` with `device_limit` when the team already holds its plan's most live devices (1,000 on Free, 100,000 on a paid plan), or `name_taken` when another live device in the scope has the name.
      - Bearer Token:
        - type: http
        - name: apiToken
