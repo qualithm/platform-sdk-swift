@@ -2285,7 +2285,7 @@
         "operationId": "deleteTeamInvite",
         "x-qualithm-audience": "management",
         "summary": "Withdraw a pending invite",
-        "description": "Its link stops working at once.",
+        "description": "Its link stops working at once. Only an owner can withdraw an owner invite.",
         "tags": [
           "Invites"
         ],
@@ -5633,6 +5633,7 @@
         "operationId": "createEnrollment",
         "x-qualithm-audience": "management",
         "summary": "Create a claim code that lets a device add itself to a scope",
+        "description": "`409` with `enrollment_limit` when the team already holds 1000 pending, unexpired claim codes in the scope's zone.",
         "tags": [
           "Enrollments"
         ],
@@ -9873,7 +9874,7 @@
         "operationId": "resendTeamInvite",
         "x-qualithm-audience": "management",
         "summary": "Mail a pending invite again",
-        "description": "Issues a new link, which expires 7 days from now; the old link stops working. An expired invite can be resent until it is cleared.",
+        "description": "Issues a new link, which expires 7 days from now; the old link stops working. An expired invite can be resent until it is cleared. Only an owner can resend an owner invite.",
         "tags": [
           "Invites"
         ],
@@ -10034,7 +10035,9 @@
           "share_not_found",
           "share_streams_limited",
           "zone_timeout",
-          "authority_kind_withdrawn"
+          "authority_kind_withdrawn",
+          "api_token_limit",
+          "enrollment_limit"
         ],
         "description": "A stable machine code. Branch on it, never on `message`; decode an unknown value to a fallback."
       },
@@ -16564,10 +16567,10 @@
             "type": "string"
           },
           "expiresInMinutes": {
-            "description": "How long the code can be claimed. Default 1440 (24 hours).",
+            "description": "How long the code can be claimed. Default 1440 (24 hours), at most 43200 (30 days).",
             "type": "integer",
             "minimum": 1,
-            "maximum": 525600
+            "maximum": 43200
           }
         },
         "required": [
