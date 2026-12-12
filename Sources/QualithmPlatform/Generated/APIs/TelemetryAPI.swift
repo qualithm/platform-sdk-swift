@@ -11,6 +11,27 @@ import Foundation
 open class TelemetryAPI {
 
     /**
+     * enum for parameter agg
+     */
+    public enum Agg_listTelemetry: String, Sendable, CaseIterable {
+        case avg = "avg"
+        case min = "min"
+        case max = "max"
+        case sum = "sum"
+        case count = "count"
+        case last = "last"
+        case delta = "delta"
+        case rate = "rate"
+    }
+
+    /**
+     * enum for parameter fill
+     */
+    public enum Fill_listTelemetry: String, Sendable, CaseIterable {
+        case locf = "locf"
+    }
+
+    /**
      Read a device metric as bucketed points
      
      - parameter teamId: (path) A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60; 
@@ -20,13 +41,13 @@ open class TelemetryAPI {
      - parameter to: (query) Range end, RFC 3339, exclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included. 
      - parameter bucket: (query) Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)
      - parameter agg: (query) Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)
-     - parameter fill: (query) &#x60;locf&#x60; carries the last observation forward across empty buckets (optional)
+     - parameter fill: (query) &#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)
      - parameter limit: (query) Items per page, 1 to 100. Default 50. (optional)
      - parameter cursor: (query) A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: ListTelemetryResponse
      */
-    open class func listTelemetry(teamId: String, deviceId: String, metric: String, from: Date, to: Date, bucket: String? = nil, agg: String? = nil, fill: String? = nil, limit: Int? = nil, cursor: String? = nil, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) async throws(ErrorResponse) -> ListTelemetryResponse {
+    open class func listTelemetry(teamId: String, deviceId: String, metric: String, from: Date, to: Date, bucket: Int? = nil, agg: Agg_listTelemetry? = nil, fill: Fill_listTelemetry? = nil, limit: Int? = nil, cursor: String? = nil, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) async throws(ErrorResponse) -> ListTelemetryResponse {
         return try await listTelemetryWithRequestBuilder(teamId: teamId, deviceId: deviceId, metric: metric, from: from, to: to, bucket: bucket, agg: agg, fill: fill, limit: limit, cursor: cursor, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -45,13 +66,13 @@ open class TelemetryAPI {
      - parameter to: (query) Range end, RFC 3339, exclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included. 
      - parameter bucket: (query) Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)
      - parameter agg: (query) Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)
-     - parameter fill: (query) &#x60;locf&#x60; carries the last observation forward across empty buckets (optional)
+     - parameter fill: (query) &#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)
      - parameter limit: (query) Items per page, 1 to 100. Default 50. (optional)
      - parameter cursor: (query) A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<ListTelemetryResponse> 
      */
-    open class func listTelemetryWithRequestBuilder(teamId: String, deviceId: String, metric: String, from: Date, to: Date, bucket: String? = nil, agg: String? = nil, fill: String? = nil, limit: Int? = nil, cursor: String? = nil, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) -> RequestBuilder<ListTelemetryResponse> {
+    open class func listTelemetryWithRequestBuilder(teamId: String, deviceId: String, metric: String, from: Date, to: Date, bucket: Int? = nil, agg: Agg_listTelemetry? = nil, fill: Fill_listTelemetry? = nil, limit: Int? = nil, cursor: String? = nil, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) -> RequestBuilder<ListTelemetryResponse> {
         var localVariablePath = "/v1/teams/{teamId}/devices/{deviceId}/telemetry"
         let teamIdPreEscape = "\(APIHelper.mapValueToPathItem(teamId))"
         let teamIdPostEscape = teamIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""

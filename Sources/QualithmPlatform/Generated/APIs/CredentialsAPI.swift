@@ -227,18 +227,26 @@ open class CredentialsAPI {
     }
 
     /**
+     * enum for parameter revoke
+     */
+    public enum Revoke_rotateDeviceCredential: String, Sendable, CaseIterable {
+        case _true = "true"
+        case _false = "false"
+    }
+
+    /**
      Rotate a device's token credential
      
      - parameter teamId: (path) The team the request acts on 
      - parameter deviceId: (path) A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60; 
      - parameter credentialId: (path) A credential ID: &#x60;crd_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;cred_…&#x60; 
-     - parameter revoke: (query) &#x60;true&#x60; revokes the old credential now; otherwise it stays active until it expires (optional)
+     - parameter revoke: (query) &#x60;true&#x60; revokes the old credential now; &#x60;false&#x60;, the default, keeps it active until it expires (optional)
      - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
      - parameter rotateDeviceCredentialRequest: (body)  (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RotateDeviceCredentialResponse
      */
-    open class func rotateDeviceCredential(teamId: String, deviceId: String, credentialId: String, revoke: String? = nil, idempotencyKey: String? = nil, rotateDeviceCredentialRequest: RotateDeviceCredentialRequest? = nil, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) async throws(ErrorResponse) -> RotateDeviceCredentialResponse {
+    open class func rotateDeviceCredential(teamId: String, deviceId: String, credentialId: String, revoke: Revoke_rotateDeviceCredential? = nil, idempotencyKey: String? = nil, rotateDeviceCredentialRequest: RotateDeviceCredentialRequest? = nil, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) async throws(ErrorResponse) -> RotateDeviceCredentialResponse {
         return try await rotateDeviceCredentialWithRequestBuilder(teamId: teamId, deviceId: deviceId, credentialId: credentialId, revoke: revoke, idempotencyKey: idempotencyKey, rotateDeviceCredentialRequest: rotateDeviceCredentialRequest, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -252,13 +260,13 @@ open class CredentialsAPI {
      - parameter teamId: (path) The team the request acts on 
      - parameter deviceId: (path) A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60; 
      - parameter credentialId: (path) A credential ID: &#x60;crd_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;cred_…&#x60; 
-     - parameter revoke: (query) &#x60;true&#x60; revokes the old credential now; otherwise it stays active until it expires (optional)
+     - parameter revoke: (query) &#x60;true&#x60; revokes the old credential now; &#x60;false&#x60;, the default, keeps it active until it expires (optional)
      - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
      - parameter rotateDeviceCredentialRequest: (body)  (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<RotateDeviceCredentialResponse> 
      */
-    open class func rotateDeviceCredentialWithRequestBuilder(teamId: String, deviceId: String, credentialId: String, revoke: String? = nil, idempotencyKey: String? = nil, rotateDeviceCredentialRequest: RotateDeviceCredentialRequest? = nil, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) -> RequestBuilder<RotateDeviceCredentialResponse> {
+    open class func rotateDeviceCredentialWithRequestBuilder(teamId: String, deviceId: String, credentialId: String, revoke: Revoke_rotateDeviceCredential? = nil, idempotencyKey: String? = nil, rotateDeviceCredentialRequest: RotateDeviceCredentialRequest? = nil, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) -> RequestBuilder<RotateDeviceCredentialResponse> {
         var localVariablePath = "/v1/teams/{teamId}/devices/{deviceId}/credentials/{credentialId}/rotate"
         let teamIdPreEscape = "\(APIHelper.mapValueToPathItem(teamId))"
         let teamIdPostEscape = teamIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""

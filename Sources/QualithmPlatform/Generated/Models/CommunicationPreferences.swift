@@ -8,7 +8,7 @@
 
 import Foundation
 
-/** Which marketing emails the account receives. A preference never set reads as &#x60;true&#x60;. */
+/** Which marketing emails the account receives. Each is off until the account turns it on; a preference never set reads as &#x60;false&#x60;. */
 public struct CommunicationPreferences: Sendable, Codable, Hashable {
 
     public var blogArticles: Bool
