@@ -569,6 +569,7 @@ open class AutomationsAPI {
     /**
      Trigger a webhook automation
      - POST /v1/automations/trigger
+     - Runs the automation the bearer secret belongs to. A JSON object body is passed to the run as `context.body` and nothing else: it cannot pick the device a command step targets, so a command step under a webhook trigger names its device, and it never sets the device a notification names or the metrics a condition reads.
      - Bearer Token:
        - type: http
        - name: triggerSecret
