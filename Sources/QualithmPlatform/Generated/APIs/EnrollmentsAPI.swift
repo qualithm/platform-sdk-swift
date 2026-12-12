@@ -26,6 +26,7 @@ open class EnrollmentsAPI {
     /**
      Create a claim code that lets a device add itself to a scope
      - POST /v1/teams/{teamId}/enrollments
+     - `409` with `enrollment_limit` when the team already holds 1000 pending, unexpired claim codes in the scope's zone.
      - Bearer Token:
        - type: http
        - name: apiToken
