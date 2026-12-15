@@ -34,7 +34,9 @@ public struct PlatformClient: Sendable {
   ///   - token: An API token (`qm_tok_…`). Defaults to `QUALITHM_API_TOKEN`.
   ///   - baseURL: The API's base URL. Defaults to `QUALITHM_API_URL`, else the production API.
   ///   - environment: Where the defaults are read from.
-  ///   - requestBuilderFactory: The transport. Defaults to `URLSession`.
+  ///   - requestBuilderFactory: The transport. Defaults to `URLSession`, which refuses redirects
+  ///     so the token never reaches another URL; a refused redirect fails the call with its 3xx
+  ///     status.
   /// - Throws: ``PlatformError/missingToken`` when no token is given or set.
   public init(
     token: String? = nil,
@@ -51,7 +53,8 @@ public struct PlatformClient: Sendable {
     configuration = QualithmPlatformAPIConfiguration(
       basePath: base,
       customHeaders: ["Authorization": "Bearer \(token)"],
-      requestBuilderFactory: requestBuilderFactory,
+      requestBuilderFactory: requestBuilderFactory is URLSessionRequestBuilderFactory
+        ? RedirectRefusingRequestBuilderFactory() : requestBuilderFactory,
       apiResponseQueue: DispatchQueue(label: "com.qualithm.platform.responses")
     )
   }
