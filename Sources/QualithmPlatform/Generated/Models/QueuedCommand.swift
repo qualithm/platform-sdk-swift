@@ -14,6 +14,7 @@ public struct QueuedCommand: Sendable, Codable, Hashable {
         case pending = "pending"
         case sent = "sent"
         case failed = "failed"
+        case expired = "expired"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public static let idRule = StringRule(minLength: nil, maxLength: nil, pattern: "^(?:cmd_(?:defraa|sgsina|usnyca)_|cmd_)[0-9A-HJKMNP-TV-Z]{26}$")
