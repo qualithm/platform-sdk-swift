@@ -34,7 +34,7 @@ public struct AutomationRun: Sendable, Codable, Hashable {
     /** An automation ID: `aut_<zone>_…`; also accepts the legacy `aut_…` */
     public var automationId: String
     public var triggerType: TriggerType
-    /** How the run ended. It can still change from `succeeded` to `failed` while a webhook step is `pending` */
+    /** How the run ended. It can still change from `succeeded` to `failed` while a webhook step is `pending`, and a failed webhook step sent again can move it from `failed` to `succeeded` unless the run itself gave up */
     public var status: Status
     public var steps: [AutomationRunStep]
     public var lastError: String?
