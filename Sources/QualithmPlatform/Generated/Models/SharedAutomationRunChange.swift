@@ -22,6 +22,7 @@ public struct SharedAutomationRunChange: Sendable, Codable, Hashable {
     public static let automationIdRule = StringRule(minLength: nil, maxLength: nil, pattern: "^(?:aut_(?:defraa|sgsina|usnyca)_|aut_)[0-9A-HJKMNP-TV-Z]{26}$")
     /** An automation ID: `aut_<zone>_…`; also accepts the legacy `aut_…` */
     public var automationId: String
+    /** How the run ended. It can still change from `succeeded` to `failed` while a webhook step is `pending` */
     public var status: Status
     /** UTC time, RFC 3339 */
     public var triggeredAt: Date
