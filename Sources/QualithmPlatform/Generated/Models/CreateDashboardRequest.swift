@@ -12,6 +12,7 @@ public struct CreateDashboardRequest: Sendable, Codable, Hashable {
 
     public static let scopeIdRule = StringRule(minLength: nil, maxLength: nil, pattern: "^(?:scp_(?:defraa|sgsina|usnyca)_|scp_|spc_)[0-9A-HJKMNP-TV-Z]{26}$")
     public static let payloadRule = ArrayRule(minItems: nil, maxItems: 100, uniqueItems: false)
+    /** 2 to 64 characters. Starts with a letter, then letters, digits, spaces, and single `.`, `'` or `-` inside a word */
     public var name: String
     /** A scope ID: `scp_<zone>_…`; also accepts the legacy `spc_…` */
     public var scopeId: String?

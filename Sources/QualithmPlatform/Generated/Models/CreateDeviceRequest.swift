@@ -14,7 +14,7 @@ public struct CreateDeviceRequest: Sendable, Codable, Hashable {
     public static let scopeIdRule = StringRule(minLength: nil, maxLength: nil, pattern: "^(?:scp_(?:defraa|sgsina|usnyca)_|scp_|spc_)[0-9A-HJKMNP-TV-Z]{26}$")
     /** The scope to create it in */
     public var scopeId: String
-    /** Unique among the scope's live devices; an empty name is refused. Defaults to `Device <id suffix>` */
+    /** 2 to 64 characters. Starts with a letter, then letters, digits, spaces, and single `.`, `'` or `-` inside a word. Unique among the scope's live devices. Defaults to `Device <id suffix>` */
     public var name: String?
     /** At most 32, each 1 to 64 characters after trimming. Stored lowercased */
     public var tags: [String]?

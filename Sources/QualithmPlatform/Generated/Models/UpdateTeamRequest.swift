@@ -10,7 +10,7 @@ import Foundation
 
 public struct UpdateTeamRequest: Sendable, Codable, Hashable {
 
-    /** The new name */
+    /** The new name: 2 to 64 characters. Starts with a letter, then letters, digits, spaces, and single `.`, `'` or `-` inside a word */
     public var name: String
 
     public init(name: String) {
