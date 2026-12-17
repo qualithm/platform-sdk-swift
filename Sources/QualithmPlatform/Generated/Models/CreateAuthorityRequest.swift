@@ -14,7 +14,7 @@ public struct CreateAuthorityRequest: Sendable, Codable, Hashable {
         case platform = "platform"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
-    /** 1 to 64 characters */
+    /** 1 to 64 characters after trimming */
     public var name: String
     /** `platform`: Qualithm generates the CA and holds its key */
     public var kind: Kind

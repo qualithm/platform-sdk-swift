@@ -14,7 +14,7 @@ public struct CreateEnrollmentRequest: Sendable, Codable, Hashable {
     public static let expiresInMinutesRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: 43200, exclusiveMaximum: false, multipleOf: nil)
     /** The scope the device joins */
     public var scopeId: String
-    /** Up to 64 characters */
+    /** Up to 64 characters after trimming */
     public var label: String?
     /** How long the code can be claimed. Default 1440 (24 hours), at most 43200 (30 days). */
     public var expiresInMinutes: Int?
