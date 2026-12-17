@@ -64,6 +64,60 @@ open class CommandsAPI {
     }
 
     /**
+     Get one command sent to a device
+     
+     - parameter teamId: (path) The team the request acts on 
+     - parameter deviceId: (path) A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60; 
+     - parameter commandId: (path) A command ID: &#x60;cmd_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;cmd_…&#x60; 
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: GetDeviceCommandResponse
+     */
+    open class func getDeviceCommand(teamId: String, deviceId: String, commandId: String, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) async throws(ErrorResponse) -> GetDeviceCommandResponse {
+        return try await getDeviceCommandWithRequestBuilder(teamId: teamId, deviceId: deviceId, commandId: commandId, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Get one command sent to a device
+     - GET /v1/teams/{teamId}/devices/{deviceId}/commands/{commandId}
+     - `pending` until the command is sent or fails. Poll this after `createDeviceCommand` to learn its outcome.
+     - Bearer Token:
+       - type: http
+       - name: apiToken
+     - responseHeaders: [Request-Id(String), RateLimit(String), RateLimit-Policy(String)]
+     - parameter teamId: (path) The team the request acts on 
+     - parameter deviceId: (path) A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60; 
+     - parameter commandId: (path) A command ID: &#x60;cmd_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;cmd_…&#x60; 
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<GetDeviceCommandResponse> 
+     */
+    open class func getDeviceCommandWithRequestBuilder(teamId: String, deviceId: String, commandId: String, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) -> RequestBuilder<GetDeviceCommandResponse> {
+        var localVariablePath = "/v1/teams/{teamId}/devices/{deviceId}/commands/{commandId}"
+        let teamIdPreEscape = "\(APIHelper.mapValueToPathItem(teamId))"
+        let teamIdPostEscape = teamIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{teamId}", with: teamIdPostEscape, options: .literal, range: nil)
+        let deviceIdPreEscape = "\(APIHelper.mapValueToPathItem(deviceId))"
+        let deviceIdPostEscape = deviceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{deviceId}", with: deviceIdPostEscape, options: .literal, range: nil)
+        let commandIdPreEscape = "\(APIHelper.mapValueToPathItem(commandId))"
+        let commandIdPostEscape = commandIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{commandId}", with: commandIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetDeviceCommandResponse>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      List a device's recent command deliveries
      
      - parameter teamId: (path) The team the request acts on 
