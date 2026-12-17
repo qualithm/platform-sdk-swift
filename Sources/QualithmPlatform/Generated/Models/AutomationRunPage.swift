@@ -10,18 +10,23 @@ import Foundation
 
 public struct AutomationRunPage: Sendable, Codable, Hashable {
 
+    public static let unavailableZonesRule = ArrayRule(minItems: 1, maxItems: nil, uniqueItems: false)
     public var items: [AutomationRun]
     /** Pass as `cursor` to read the next page; `null` on the last page */
     public var nextCursor: String?
+    /** Only on a partial page: the zones that could not be read, whose items are missing from it. `nextCursor` is then `null`; ask for the same page again to see them. */
+    public var unavailableZones: [ZoneId]?
 
-    public init(items: [AutomationRun], nextCursor: String?) {
+    public init(items: [AutomationRun], nextCursor: String?, unavailableZones: [ZoneId]? = nil) {
         self.items = items
         self.nextCursor = nextCursor
+        self.unavailableZones = unavailableZones
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case items
         case nextCursor
+        case unavailableZones
     }
 
     // Encodable protocol methods
@@ -30,6 +35,7 @@ public struct AutomationRunPage: Sendable, Codable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(items, forKey: .items)
         try container.encode(nextCursor, forKey: .nextCursor)
+        try container.encodeIfPresent(unavailableZones, forKey: .unavailableZones)
     }
 }
 
