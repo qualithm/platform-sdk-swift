@@ -10,17 +10,22 @@ import Foundation
 
 public struct TelemetryPoint: Sendable, Codable, Hashable {
 
-    /** The bucket start, epoch milliseconds */
+    /** When the bucket starts, RFC 3339 in UTC */
+    public var bucketStartAt: Date
+    /** Deprecated: use `bucketStartAt`. The bucket start, epoch milliseconds. */
+    @available(*, deprecated, message: "This property is deprecated.")
     public var ts: Int64
     /** The bucket's aggregate. Null for a gap with no prior observation, and for the first bucket of a delta or rate series. */
     public var value: Double?
 
-    public init(ts: Int64, value: Double?) {
+    public init(bucketStartAt: Date, ts: Int64, value: Double?) {
+        self.bucketStartAt = bucketStartAt
         self.ts = ts
         self.value = value
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
+        case bucketStartAt
         case ts
         case value
     }
@@ -29,6 +34,7 @@ public struct TelemetryPoint: Sendable, Codable, Hashable {
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(bucketStartAt, forKey: .bucketStartAt)
         try container.encode(ts, forKey: .ts)
         try container.encode(value, forKey: .value)
     }
