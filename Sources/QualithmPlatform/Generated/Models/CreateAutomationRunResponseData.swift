@@ -10,16 +10,28 @@ import Foundation
 
 public struct CreateAutomationRunResponseData: Sendable, Codable, Hashable {
 
+    public enum Status: String, Sendable, Codable, CaseIterable, CaseIterableDefaultsLast {
+        case pending = "pending"
+        case succeeded = "succeeded"
+        case failed = "failed"
+        case skipped = "skipped"
+        case limited = "limited"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
+    }
     public static let idRule = StringRule(minLength: nil, maxLength: nil, pattern: "^(?:run_(?:defraa|sgsina|usnyca)_|run_)[0-9A-HJKMNP-TV-Z]{26}$")
     /** The queued run's id */
     public var id: String
+    /** `pending` when queued: the run's own URL has its current status */
+    public var status: Status
 
-    public init(id: String) {
+    public init(id: String, status: Status) {
         self.id = id
+        self.status = status
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case id
+        case status
     }
 
     // Encodable protocol methods
@@ -27,8 +39,16 @@ public struct CreateAutomationRunResponseData: Sendable, Codable, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(id, forKey: .id)
+        try container.encode(status, forKey: .status)
     }
 }
 
 
 extension CreateAutomationRunResponseData: Identifiable {}
+
+extension CreateAutomationRunResponseData: UnknownCaseCheckable {
+    public var containsUnknownDefaultOpenApiCase: Bool {
+        if status == .unknownDefaultOpenApi { return true }
+        return false
+    }
+}

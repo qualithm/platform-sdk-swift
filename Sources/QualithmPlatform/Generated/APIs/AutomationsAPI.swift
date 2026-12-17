@@ -315,6 +315,60 @@ open class AutomationsAPI {
     }
 
     /**
+     Get one run of an automation
+     
+     - parameter teamId: (path) The team the request acts on 
+     - parameter automationId: (path) An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60; 
+     - parameter runId: (path) An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60; 
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: GetAutomationRunResponse
+     */
+    open class func getAutomationRun(teamId: String, automationId: String, runId: String, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) async throws(ErrorResponse) -> GetAutomationRunResponse {
+        return try await getAutomationRunWithRequestBuilder(teamId: teamId, automationId: automationId, runId: runId, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Get one run of an automation
+     - GET /v1/teams/{teamId}/automations/{automationId}/runs/{runId}
+     - `pending` until the run's chain has run. Poll this after `createAutomationRun` to learn its outcome.
+     - Bearer Token:
+       - type: http
+       - name: apiToken
+     - responseHeaders: [Request-Id(String), RateLimit(String), RateLimit-Policy(String)]
+     - parameter teamId: (path) The team the request acts on 
+     - parameter automationId: (path) An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60; 
+     - parameter runId: (path) An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60; 
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<GetAutomationRunResponse> 
+     */
+    open class func getAutomationRunWithRequestBuilder(teamId: String, automationId: String, runId: String, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) -> RequestBuilder<GetAutomationRunResponse> {
+        var localVariablePath = "/v1/teams/{teamId}/automations/{automationId}/runs/{runId}"
+        let teamIdPreEscape = "\(APIHelper.mapValueToPathItem(teamId))"
+        let teamIdPostEscape = teamIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{teamId}", with: teamIdPostEscape, options: .literal, range: nil)
+        let automationIdPreEscape = "\(APIHelper.mapValueToPathItem(automationId))"
+        let automationIdPostEscape = automationIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{automationId}", with: automationIdPostEscape, options: .literal, range: nil)
+        let runIdPreEscape = "\(APIHelper.mapValueToPathItem(runId))"
+        let runIdPostEscape = runIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{runId}", with: runIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetAutomationRunResponse>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      List an automation's runs
      
      - parameter teamId: (path) The team the request acts on 
