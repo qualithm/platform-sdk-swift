@@ -15,7 +15,7 @@ public struct CreateDeviceCommandRequest: Sendable, Codable, Hashable {
     public var capability: String
     /** Omitted for a `trigger` capability */
     public var value: JSONValue?
-    /** Caller-owned idempotency key: reuse it on retry so the device fires once */
+    /** Caller-owned idempotency key: reuse it on retry so the device fires once. Not only spaces */
     public var dedupKey: String
 
     public init(capability: String, value: JSONValue? = nil, dedupKey: String) {
