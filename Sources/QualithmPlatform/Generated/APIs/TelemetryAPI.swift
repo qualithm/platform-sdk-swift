@@ -42,7 +42,7 @@ open class TelemetryAPI {
      - parameter bucket: (query) Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)
      - parameter agg: (query) Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)
      - parameter fill: (query) &#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)
-     - parameter limit: (query) Items per page, 1 to 100. Default 50. (optional)
+     - parameter limit: (query) Items per page, 1 to 5000. Default 50. (optional)
      - parameter cursor: (query) A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: ListTelemetryResponse
@@ -54,7 +54,7 @@ open class TelemetryAPI {
     /**
      Read a device metric as bucketed points
      - GET /v1/teams/{teamId}/devices/{deviceId}/telemetry
-     - By bucket start `ts`, ascending, within `from` and `to`. Every page reads the same range, so pass the same query with each cursor.
+     - By bucket start `ts`, ascending, within `from` and `to`. A `limit` of 5000 reads any accepted range aligned to its bucket in one page. A cursor resumes the same query, so pass the same one with it.
      - Bearer Token:
        - type: http
        - name: apiToken
@@ -67,7 +67,7 @@ open class TelemetryAPI {
      - parameter bucket: (query) Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)
      - parameter agg: (query) Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)
      - parameter fill: (query) &#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)
-     - parameter limit: (query) Items per page, 1 to 100. Default 50. (optional)
+     - parameter limit: (query) Items per page, 1 to 5000. Default 50. (optional)
      - parameter cursor: (query) A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<ListTelemetryResponse> 
