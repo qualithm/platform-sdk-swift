@@ -13,7 +13,7 @@ public struct CreateDeviceCertificateRequest: Sendable, Codable, Hashable {
     public static let expiresInDaysRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: 825, exclusiveMaximum: false, multipleOf: nil)
     /** The device's PEM certificate signing request */
     public var csrPem: String
-    /** Up to 64 characters */
+    /** Up to 64 characters after trimming */
     public var label: String?
     /** Certificate lifetime in days, at most 30 for a development device. Default 30. */
     public var expiresInDays: Int?

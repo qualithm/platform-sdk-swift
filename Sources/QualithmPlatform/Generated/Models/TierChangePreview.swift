@@ -27,13 +27,16 @@ public struct TierChangePreview: Sendable, Codable, Hashable {
     public var to: To
     /** What the change adds to the next bill, before tax; a negative amount is a credit */
     public var amountDue: Money
-    /** When the next bill is charged, in Unix seconds */
+    /** UTC time, RFC 3339 */
+    public var nextPaymentAttemptAt: Date?
+    /** Deprecated: use `nextPaymentAttemptAt`. When the next bill is charged, in Unix seconds. */
     public var nextPaymentAttempt: Int64?
 
-    public init(from: From, to: To, amountDue: Money, nextPaymentAttempt: Int64?) {
+    public init(from: From, to: To, amountDue: Money, nextPaymentAttemptAt: Date?, nextPaymentAttempt: Int64?) {
         self.from = from
         self.to = to
         self.amountDue = amountDue
+        self.nextPaymentAttemptAt = nextPaymentAttemptAt
         self.nextPaymentAttempt = nextPaymentAttempt
     }
 
@@ -41,6 +44,7 @@ public struct TierChangePreview: Sendable, Codable, Hashable {
         case from
         case to
         case amountDue
+        case nextPaymentAttemptAt
         case nextPaymentAttempt
     }
 
@@ -51,6 +55,7 @@ public struct TierChangePreview: Sendable, Codable, Hashable {
         try container.encode(from, forKey: .from)
         try container.encode(to, forKey: .to)
         try container.encode(amountDue, forKey: .amountDue)
+        try container.encode(nextPaymentAttemptAt, forKey: .nextPaymentAttemptAt)
         try container.encode(nextPaymentAttempt, forKey: .nextPaymentAttempt)
     }
 }

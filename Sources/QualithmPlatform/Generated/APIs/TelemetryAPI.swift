@@ -37,9 +37,10 @@ open class TelemetryAPI {
      - parameter teamId: (path) A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60; 
      - parameter deviceId: (path) A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60; 
      - parameter metric: (query) The metric to read: 1 to 64 ASCII letters, digits, &#x60;_&#x60;, &#x60;.&#x60; or &#x60;-&#x60; 
-     - parameter from: (query) Range start, RFC 3339, inclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included. 
-     - parameter to: (query) Range end, RFC 3339, exclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included. 
-     - parameter bucket: (query) Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)
+     - parameter from: (query) Range start, RFC 3339, inclusive. Default 24 hours before &#x60;to&#x60;. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included. (optional)
+     - parameter to: (query) Range end, RFC 3339, exclusive. Default now. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included. (optional)
+     - parameter bucketSeconds: (query) Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)
+     - parameter bucket: (query) Deprecated: use &#x60;bucketSeconds&#x60;, which this is the old name of. (optional)
      - parameter agg: (query) Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)
      - parameter fill: (query) &#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)
      - parameter limit: (query) Items per page, 1 to 5000. Default 50. (optional)
@@ -47,14 +48,14 @@ open class TelemetryAPI {
      - parameter apiConfiguration: The configuration for the http request.
      - returns: ListTelemetryResponse
      */
-    open class func listTelemetry(teamId: String, deviceId: String, metric: String, from: Date, to: Date, bucket: Int? = nil, agg: Agg_listTelemetry? = nil, fill: Fill_listTelemetry? = nil, limit: Int? = nil, cursor: String? = nil, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) async throws(ErrorResponse) -> ListTelemetryResponse {
-        return try await listTelemetryWithRequestBuilder(teamId: teamId, deviceId: deviceId, metric: metric, from: from, to: to, bucket: bucket, agg: agg, fill: fill, limit: limit, cursor: cursor, apiConfiguration: apiConfiguration).execute().body
+    open class func listTelemetry(teamId: String, deviceId: String, metric: String, from: Date? = nil, to: Date? = nil, bucketSeconds: Int? = nil, bucket: Int? = nil, agg: Agg_listTelemetry? = nil, fill: Fill_listTelemetry? = nil, limit: Int? = nil, cursor: String? = nil, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) async throws(ErrorResponse) -> ListTelemetryResponse {
+        return try await listTelemetryWithRequestBuilder(teamId: teamId, deviceId: deviceId, metric: metric, from: from, to: to, bucketSeconds: bucketSeconds, bucket: bucket, agg: agg, fill: fill, limit: limit, cursor: cursor, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
      Read a device metric as bucketed points
      - GET /v1/teams/{teamId}/devices/{deviceId}/telemetry
-     - By bucket start `ts`, ascending, within `from` and `to`. A `limit` of 5000 reads any accepted range aligned to its bucket in one page. A cursor resumes the same query, so pass the same one with it.
+     - By `bucketStartAt`, ascending, within `from` and `to`: the last 24 hours when you name neither. A `limit` of 5000 reads any accepted range aligned to its bucket in one page. A cursor resumes the same query, so pass the same one with it, `from` and `to` included.
      - Bearer Token:
        - type: http
        - name: apiToken
@@ -62,9 +63,10 @@ open class TelemetryAPI {
      - parameter teamId: (path) A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60; 
      - parameter deviceId: (path) A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60; 
      - parameter metric: (query) The metric to read: 1 to 64 ASCII letters, digits, &#x60;_&#x60;, &#x60;.&#x60; or &#x60;-&#x60; 
-     - parameter from: (query) Range start, RFC 3339, inclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included. 
-     - parameter to: (query) Range end, RFC 3339, exclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included. 
-     - parameter bucket: (query) Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)
+     - parameter from: (query) Range start, RFC 3339, inclusive. Default 24 hours before &#x60;to&#x60;. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included. (optional)
+     - parameter to: (query) Range end, RFC 3339, exclusive. Default now. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included. (optional)
+     - parameter bucketSeconds: (query) Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)
+     - parameter bucket: (query) Deprecated: use &#x60;bucketSeconds&#x60;, which this is the old name of. (optional)
      - parameter agg: (query) Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)
      - parameter fill: (query) &#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)
      - parameter limit: (query) Items per page, 1 to 5000. Default 50. (optional)
@@ -72,7 +74,7 @@ open class TelemetryAPI {
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<ListTelemetryResponse> 
      */
-    open class func listTelemetryWithRequestBuilder(teamId: String, deviceId: String, metric: String, from: Date, to: Date, bucket: Int? = nil, agg: Agg_listTelemetry? = nil, fill: Fill_listTelemetry? = nil, limit: Int? = nil, cursor: String? = nil, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) -> RequestBuilder<ListTelemetryResponse> {
+    open class func listTelemetryWithRequestBuilder(teamId: String, deviceId: String, metric: String, from: Date? = nil, to: Date? = nil, bucketSeconds: Int? = nil, bucket: Int? = nil, agg: Agg_listTelemetry? = nil, fill: Fill_listTelemetry? = nil, limit: Int? = nil, cursor: String? = nil, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) -> RequestBuilder<ListTelemetryResponse> {
         var localVariablePath = "/v1/teams/{teamId}/devices/{deviceId}/telemetry"
         let teamIdPreEscape = "\(APIHelper.mapValueToPathItem(teamId))"
         let teamIdPostEscape = teamIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -86,8 +88,9 @@ open class TelemetryAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         let localVariableQueryParameters: [String: (wrappedValue: (any Sendable)?, isExplode: Bool)] = [
             "metric": (wrappedValue: metric.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
-            "from": (wrappedValue: from.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
-            "to": (wrappedValue: to.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "from": (wrappedValue: from?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "to": (wrappedValue: to?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "bucketSeconds": (wrappedValue: bucketSeconds?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "bucket": (wrappedValue: bucket?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "agg": (wrappedValue: agg?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "fill": (wrappedValue: fill?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),

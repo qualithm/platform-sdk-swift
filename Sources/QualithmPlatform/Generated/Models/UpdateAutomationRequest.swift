@@ -12,6 +12,7 @@ import Foundation
 public struct UpdateAutomationRequest: Sendable, Codable, Hashable {
 
     public static let scopeIdRule = StringRule(minLength: nil, maxLength: nil, pattern: "^(?:scp_(?:defraa|sgsina|usnyca)_|scp_|spc_)[0-9A-HJKMNP-TV-Z]{26}$")
+    /** 2 to 64 characters. Starts with a letter, then letters, digits, spaces, and single `.`, `'` or `-` inside a word */
     public var name: String?
     /** Whether its trigger fires */
     public var enabled: Bool?
