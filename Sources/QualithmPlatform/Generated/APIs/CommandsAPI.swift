@@ -79,7 +79,7 @@ open class CommandsAPI {
     /**
      Get one command sent to a device
      - GET /v1/teams/{teamId}/devices/{deviceId}/commands/{commandId}
-     - `pending` until the command is sent or fails. Poll this after `createDeviceCommand` to learn its outcome.
+     - `pending` until the command is sent or fails, or `expired` when its device stayed offline past `expiresAt`. Poll this after `createDeviceCommand` to learn its outcome.
      - Bearer Token:
        - type: http
        - name: apiToken

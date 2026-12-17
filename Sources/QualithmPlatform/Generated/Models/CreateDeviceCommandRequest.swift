@@ -11,23 +11,28 @@ import Foundation
 public struct CreateDeviceCommandRequest: Sendable, Codable, Hashable {
 
     public static let dedupKeyRule = StringRule(minLength: 1, maxLength: 512, pattern: nil)
+    public static let expiresInSecondsRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: 900, exclusiveMaximum: false, multipleOf: nil)
     /** The capability key the device declared */
     public var capability: String
     /** Omitted for a `trigger` capability */
     public var value: JSONValue?
     /** Caller-owned idempotency key: reuse it on retry so the device fires once. Not only spaces */
     public var dedupKey: String
+    /** How long the command may wait for an offline device to reconnect before it expires unsent. Defaults to 300 */
+    public var expiresInSeconds: Int?
 
-    public init(capability: String, value: JSONValue? = nil, dedupKey: String) {
+    public init(capability: String, value: JSONValue? = nil, dedupKey: String, expiresInSeconds: Int? = nil) {
         self.capability = capability
         self.value = value
         self.dedupKey = dedupKey
+        self.expiresInSeconds = expiresInSeconds
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case capability
         case value
         case dedupKey
+        case expiresInSeconds
     }
 
     // Encodable protocol methods
@@ -37,6 +42,7 @@ public struct CreateDeviceCommandRequest: Sendable, Codable, Hashable {
         try container.encode(capability, forKey: .capability)
         try container.encodeIfPresent(value, forKey: .value)
         try container.encode(dedupKey, forKey: .dedupKey)
+        try container.encodeIfPresent(expiresInSeconds, forKey: .expiresInSeconds)
     }
 }
 
