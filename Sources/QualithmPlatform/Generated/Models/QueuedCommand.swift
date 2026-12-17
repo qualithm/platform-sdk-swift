@@ -10,20 +10,30 @@ import Foundation
 
 public struct QueuedCommand: Sendable, Codable, Hashable {
 
+    public enum Status: String, Sendable, Codable, CaseIterable, CaseIterableDefaultsLast {
+        case pending = "pending"
+        case sent = "sent"
+        case failed = "failed"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
+    }
     public static let idRule = StringRule(minLength: nil, maxLength: nil, pattern: "^(?:cmd_(?:defraa|sgsina|usnyca)_|cmd_)[0-9A-HJKMNP-TV-Z]{26}$")
     /** A command ID: `cmd_<zone>_…`; also accepts the legacy `cmd_…` */
     public var id: String
     /** True when the dedup key was already used: no second command was sent */
     public var duplicate: Bool
+    /** `pending` when queued, and on a retry with the same key: the command's own URL has its current status */
+    public var status: Status
 
-    public init(id: String, duplicate: Bool) {
+    public init(id: String, duplicate: Bool, status: Status) {
         self.id = id
         self.duplicate = duplicate
+        self.status = status
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case id
         case duplicate
+        case status
     }
 
     // Encodable protocol methods
@@ -32,8 +42,16 @@ public struct QueuedCommand: Sendable, Codable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(id, forKey: .id)
         try container.encode(duplicate, forKey: .duplicate)
+        try container.encode(status, forKey: .status)
     }
 }
 
 
 extension QueuedCommand: Identifiable {}
+
+extension QueuedCommand: UnknownCaseCheckable {
+    public var containsUnknownDefaultOpenApiCase: Bool {
+        if status == .unknownDefaultOpenApi { return true }
+        return false
+    }
+}
