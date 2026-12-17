@@ -8,7 +8,7 @@
 
 import Foundation
 
-/** The team&#39;s latest SLA credit, from the last two closed months */
+/** The team&#39;s latest SLA credit, from the last three closed months */
 public struct BillingSummarySlaCredit: Sendable, Codable, Hashable {
 
     public enum State: String, Sendable, Codable, CaseIterable, CaseIterableDefaultsLast {
