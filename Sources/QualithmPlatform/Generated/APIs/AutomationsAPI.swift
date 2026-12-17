@@ -159,6 +159,65 @@ open class AutomationsAPI {
     }
 
     /**
+     Send a failed webhook step again
+     
+     - parameter teamId: (path) The team the request acts on 
+     - parameter automationId: (path) An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60; 
+     - parameter runId: (path) An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60; 
+     - parameter createWebhookDeliveryRequest: (body)  
+     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: CreateWebhookDeliveryResponse
+     */
+    open class func createWebhookDelivery(teamId: String, automationId: String, runId: String, createWebhookDeliveryRequest: CreateWebhookDeliveryRequest, idempotencyKey: String? = nil, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) async throws(ErrorResponse) -> CreateWebhookDeliveryResponse {
+        return try await createWebhookDeliveryWithRequestBuilder(teamId: teamId, automationId: automationId, runId: runId, createWebhookDeliveryRequest: createWebhookDeliveryRequest, idempotencyKey: idempotencyKey, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Send a failed webhook step again
+     - POST /v1/teams/{teamId}/automations/{automationId}/runs/{runId}/webhook-deliveries
+     - Sends the same body with the same `qualithm-idempotency-key` to the step's current URL, on a fresh retry schedule. The step is `pending` until the delivery settles. A failed delivery can be sent again for 7 days; after that the answer is `gone`.
+     - Bearer Token:
+       - type: http
+       - name: apiToken
+     - responseHeaders: [Request-Id(String), RateLimit(String), RateLimit-Policy(String)]
+     - parameter teamId: (path) The team the request acts on 
+     - parameter automationId: (path) An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60; 
+     - parameter runId: (path) An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60; 
+     - parameter createWebhookDeliveryRequest: (body)  
+     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<CreateWebhookDeliveryResponse> 
+     */
+    open class func createWebhookDeliveryWithRequestBuilder(teamId: String, automationId: String, runId: String, createWebhookDeliveryRequest: CreateWebhookDeliveryRequest, idempotencyKey: String? = nil, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) -> RequestBuilder<CreateWebhookDeliveryResponse> {
+        var localVariablePath = "/v1/teams/{teamId}/automations/{automationId}/runs/{runId}/webhook-deliveries"
+        let teamIdPreEscape = "\(APIHelper.mapValueToPathItem(teamId))"
+        let teamIdPostEscape = teamIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{teamId}", with: teamIdPostEscape, options: .literal, range: nil)
+        let automationIdPreEscape = "\(APIHelper.mapValueToPathItem(automationId))"
+        let automationIdPostEscape = automationIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{automationId}", with: automationIdPostEscape, options: .literal, range: nil)
+        let runIdPreEscape = "\(APIHelper.mapValueToPathItem(runId))"
+        let runIdPostEscape = runIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{runId}", with: runIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createWebhookDeliveryRequest, codableHelper: apiConfiguration.codableHelper)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            "Content-Type": "application/json",
+            "Idempotency-Key": idempotencyKey?.asParameter(codableHelper: apiConfiguration.codableHelper),
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateWebhookDeliveryResponse>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      Delete an automation
      
      - parameter teamId: (path) The team the request acts on 

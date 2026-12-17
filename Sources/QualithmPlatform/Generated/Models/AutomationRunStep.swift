@@ -24,6 +24,7 @@ public struct AutomationRunStep: Sendable, Codable, Hashable {
     public enum Outcome: String, Sendable, Codable, CaseIterable, CaseIterableDefaultsLast {
         case passed = "passed"
         case halted = "halted"
+        case pending = "pending"
         case succeeded = "succeeded"
         case failed = "failed"
         case skipped = "skipped"
@@ -32,17 +33,21 @@ public struct AutomationRunStep: Sendable, Codable, Hashable {
     public var index: Int64
     public var kind: Kind
     public var type: ModelType?
+    /** What the step came to. A webhook step is `pending` while it is being delivered, which can take up to 24 hours and end after its run has */
     public var outcome: Outcome
     public var error: String?
     public var durationMs: Double?
+    /** Every try at delivering a webhook step, oldest first, once it settles */
+    public var attempts: [AutomationDeliveryAttempt]?
 
-    public init(index: Int64, kind: Kind, type: ModelType? = nil, outcome: Outcome, error: String? = nil, durationMs: Double? = nil) {
+    public init(index: Int64, kind: Kind, type: ModelType? = nil, outcome: Outcome, error: String? = nil, durationMs: Double? = nil, attempts: [AutomationDeliveryAttempt]? = nil) {
         self.index = index
         self.kind = kind
         self.type = type
         self.outcome = outcome
         self.error = error
         self.durationMs = durationMs
+        self.attempts = attempts
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -52,6 +57,7 @@ public struct AutomationRunStep: Sendable, Codable, Hashable {
         case outcome
         case error
         case durationMs
+        case attempts
     }
 
     // Encodable protocol methods
@@ -64,6 +70,7 @@ public struct AutomationRunStep: Sendable, Codable, Hashable {
         try container.encode(outcome, forKey: .outcome)
         try container.encodeIfPresent(error, forKey: .error)
         try container.encodeIfPresent(durationMs, forKey: .durationMs)
+        try container.encodeIfPresent(attempts, forKey: .attempts)
     }
 }
 
