@@ -16,7 +16,7 @@ open class SupportAPI {
      - parameter teamId: (path) A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60; 
      - parameter ticketId: (path) A support ticket ID: &#x60;tkt_…&#x60; 
      - parameter addSupportTicketMessageRequest: (body)  
-     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: AddSupportTicketMessageResponse
      */
@@ -35,7 +35,7 @@ open class SupportAPI {
      - parameter teamId: (path) A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60; 
      - parameter ticketId: (path) A support ticket ID: &#x60;tkt_…&#x60; 
      - parameter addSupportTicketMessageRequest: (body)  
-     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<AddSupportTicketMessageResponse> 
      */
@@ -69,7 +69,7 @@ open class SupportAPI {
      
      - parameter teamId: (path) A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60; 
      - parameter ticketId: (path) A support ticket ID: &#x60;tkt_…&#x60; 
-     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: CloseSupportTicketResponse
      */
@@ -87,7 +87,7 @@ open class SupportAPI {
      - responseHeaders: [Request-Id(String), RateLimit(String), RateLimit-Policy(String)]
      - parameter teamId: (path) A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60; 
      - parameter ticketId: (path) A support ticket ID: &#x60;tkt_…&#x60; 
-     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<CloseSupportTicketResponse> 
      */
@@ -292,7 +292,7 @@ open class SupportAPI {
      
      - parameter teamId: (path) A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60; 
      - parameter openSupportTicketRequest: (body)  
-     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: OpenSupportTicketResponse
      */
@@ -310,7 +310,7 @@ open class SupportAPI {
      - responseHeaders: [Request-Id(String), RateLimit(String), RateLimit-Policy(String)]
      - parameter teamId: (path) A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60; 
      - parameter openSupportTicketRequest: (body)  
-     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<OpenSupportTicketResponse> 
      */
@@ -341,7 +341,7 @@ open class SupportAPI {
      
      - parameter teamId: (path) A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60; 
      - parameter knownProblemId: (path) A known problem ID: &#x60;kpb_…&#x60; 
-     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: SubscribeKnownProblemResponse
      */
@@ -359,7 +359,7 @@ open class SupportAPI {
      - responseHeaders: [Request-Id(String), RateLimit(String), RateLimit-Policy(String)]
      - parameter teamId: (path) A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60; 
      - parameter knownProblemId: (path) A known problem ID: &#x60;kpb_…&#x60; 
-     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<SubscribeKnownProblemResponse> 
      */
