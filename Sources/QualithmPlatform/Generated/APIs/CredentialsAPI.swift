@@ -16,7 +16,7 @@ open class CredentialsAPI {
      - parameter teamId: (path) The team the request acts on 
      - parameter deviceId: (path) A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60; 
      - parameter createDeviceCertificateRequest: (body)  
-     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: CreateDeviceCertificateResponse
      */
@@ -34,7 +34,7 @@ open class CredentialsAPI {
      - parameter teamId: (path) The team the request acts on 
      - parameter deviceId: (path) A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60; 
      - parameter createDeviceCertificateRequest: (body)  
-     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<CreateDeviceCertificateResponse> 
      */
@@ -68,7 +68,7 @@ open class CredentialsAPI {
      
      - parameter teamId: (path) The team the request acts on 
      - parameter deviceId: (path) A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60; 
-     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      - parameter createDeviceCredentialRequest: (body)  (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: CreateDeviceCredentialResponse
@@ -86,7 +86,7 @@ open class CredentialsAPI {
      - responseHeaders: [Request-Id(String), RateLimit(String), RateLimit-Policy(String)]
      - parameter teamId: (path) The team the request acts on 
      - parameter deviceId: (path) A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60; 
-     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      - parameter createDeviceCredentialRequest: (body)  (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<CreateDeviceCredentialResponse> 
@@ -241,7 +241,7 @@ open class CredentialsAPI {
      - parameter deviceId: (path) A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60; 
      - parameter credentialId: (path) A credential ID: &#x60;crd_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;cred_…&#x60; 
      - parameter revoke: (query) &#x60;true&#x60; revokes the old credential now; &#x60;false&#x60;, the default, keeps it active until it expires (optional)
-     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      - parameter rotateDeviceCredentialRequest: (body)  (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RotateDeviceCredentialResponse
@@ -261,7 +261,7 @@ open class CredentialsAPI {
      - parameter deviceId: (path) A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60; 
      - parameter credentialId: (path) A credential ID: &#x60;crd_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;cred_…&#x60; 
      - parameter revoke: (query) &#x60;true&#x60; revokes the old credential now; &#x60;false&#x60;, the default, keeps it active until it expires (optional)
-     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      - parameter rotateDeviceCredentialRequest: (body)  (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<RotateDeviceCredentialResponse> 

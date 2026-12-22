@@ -27,8 +27,8 @@ open class CapabilitiesAPI {
      - parameter teamId: (path) The team the request acts on 
      - parameter scopeId: (query) Only the devices in this scope and every scope under it (optional)
      - parameter type: (query) Only capabilities of this type (optional)
-     - parameter tag: (query) Only capabilities tagged this, or on a device tagged this (optional)
-     - parameter key: (query) Only capabilities with this key (optional)
+     - parameter tag: (query) Only capabilities tagged this, or on a device tagged this; a blank one is refused (optional)
+     - parameter key: (query) Only capabilities with this key; a blank one is refused (optional)
      - parameter limit: (query) Items per page, 1 to 100. Default 50. (optional)
      - parameter cursor: (query) A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      - parameter apiConfiguration: The configuration for the http request.
@@ -49,8 +49,8 @@ open class CapabilitiesAPI {
      - parameter teamId: (path) The team the request acts on 
      - parameter scopeId: (query) Only the devices in this scope and every scope under it (optional)
      - parameter type: (query) Only capabilities of this type (optional)
-     - parameter tag: (query) Only capabilities tagged this, or on a device tagged this (optional)
-     - parameter key: (query) Only capabilities with this key (optional)
+     - parameter tag: (query) Only capabilities tagged this, or on a device tagged this; a blank one is refused (optional)
+     - parameter key: (query) Only capabilities with this key; a blank one is refused (optional)
      - parameter limit: (query) Items per page, 1 to 100. Default 50. (optional)
      - parameter cursor: (query) A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      - parameter apiConfiguration: The configuration for the http request.
