@@ -60,6 +60,7 @@ public enum PlatformErrorCode: String, Sendable, Equatable, Hashable, CaseIterab
   case authorityLimit = "authority_limit"
   case eventStreamsLimited = "event_streams_limited"
   case idempotencyReplyWithheld = "idempotency_reply_withheld"
+  case billingShared = "billing_shared"
   /// A code this version doesn't know yet, or a failure with no response.
   case unknown = "unknown"
 

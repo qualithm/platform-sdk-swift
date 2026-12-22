@@ -20,5 +20,8 @@ let package = Package(
     .executableTarget(
       name: "list-devices", dependencies: ["QualithmPlatform"], path: "examples/list-devices",
       swiftSettings: deprecationsAreErrors),
+    .executableTarget(
+      name: "smoke", dependencies: ["QualithmPlatform"], path: "examples/smoke",
+      swiftSettings: deprecationsAreErrors),
   ]
 )
