@@ -11,9 +11,9 @@ import Foundation
 public struct GetSharedDashboardResponseData: Sendable, Codable, Hashable {
 
     public var name: String
-    public var widgets: [DashboardWidget]
+    public var widgets: [GetSharedDashboardResponseDataWidgetsInner]
 
-    public init(name: String, widgets: [DashboardWidget]) {
+    public init(name: String, widgets: [GetSharedDashboardResponseDataWidgetsInner]) {
         self.name = name
         self.widgets = widgets
     }

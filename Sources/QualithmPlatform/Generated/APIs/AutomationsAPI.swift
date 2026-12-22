@@ -15,7 +15,7 @@ open class AutomationsAPI {
      
      - parameter teamId: (path) The team the request acts on 
      - parameter createAutomationRequest: (body)  
-     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: CreateAutomationResponse
      */
@@ -32,7 +32,7 @@ open class AutomationsAPI {
      - responseHeaders: [Request-Id(String), RateLimit(String), RateLimit-Policy(String)]
      - parameter teamId: (path) The team the request acts on 
      - parameter createAutomationRequest: (body)  
-     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<CreateAutomationResponse> 
      */
@@ -63,7 +63,7 @@ open class AutomationsAPI {
      
      - parameter teamId: (path) The team the request acts on 
      - parameter automationId: (path) An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60; 
-     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: CreateAutomationRunResponse
      */
@@ -80,7 +80,7 @@ open class AutomationsAPI {
      - responseHeaders: [Request-Id(String), RateLimit(String), RateLimit-Policy(String)]
      - parameter teamId: (path) The team the request acts on 
      - parameter automationId: (path) An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60; 
-     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<CreateAutomationRunResponse> 
      */
@@ -113,7 +113,7 @@ open class AutomationsAPI {
      
      - parameter teamId: (path) The team the request acts on 
      - parameter automationId: (path) An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60; 
-     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: CreateAutomationTriggerSecretResponse
      */
@@ -130,7 +130,7 @@ open class AutomationsAPI {
      - responseHeaders: [Request-Id(String), RateLimit(String), RateLimit-Policy(String)]
      - parameter teamId: (path) The team the request acts on 
      - parameter automationId: (path) An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60; 
-     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<CreateAutomationTriggerSecretResponse> 
      */
@@ -165,7 +165,7 @@ open class AutomationsAPI {
      - parameter automationId: (path) An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60; 
      - parameter runId: (path) An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60; 
      - parameter createWebhookDeliveryRequest: (body)  
-     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: CreateWebhookDeliveryResponse
      */
@@ -176,7 +176,7 @@ open class AutomationsAPI {
     /**
      Send a failed webhook step again
      - POST /v1/teams/{teamId}/automations/{automationId}/runs/{runId}/webhook-deliveries
-     - Sends the same body with the same `qualithm-idempotency-key` to the step's current URL, on a fresh retry schedule. The step is `pending` until the delivery settles. A failed delivery can be sent again for 7 days; after that the answer is `gone`.
+     - Sends the same body with the same `webhook-id` to the step's current URL, on a fresh retry schedule. The step is `pending` until the delivery settles. A failed delivery can be sent again for 7 days; after that the answer is `gone`.
      - Bearer Token:
        - type: http
        - name: apiToken
@@ -185,7 +185,7 @@ open class AutomationsAPI {
      - parameter automationId: (path) An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60; 
      - parameter runId: (path) An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60; 
      - parameter createWebhookDeliveryRequest: (body)  
-     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<CreateWebhookDeliveryResponse> 
      */
@@ -670,7 +670,7 @@ open class AutomationsAPI {
     /**
      Trigger a webhook automation
      
-     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      - parameter body: (body)  (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: TriggerAutomationResponse
@@ -687,7 +687,7 @@ open class AutomationsAPI {
        - type: http
        - name: triggerSecret
      - responseHeaders: [Request-Id(String), RateLimit(String), RateLimit-Policy(String)]
-     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      - parameter body: (body)  (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<TriggerAutomationResponse> 

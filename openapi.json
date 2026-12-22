@@ -3,7 +3,7 @@
   "info": {
     "title": "Qualithm Platform API",
     "version": "1",
-    "description": "Every response is a JSON envelope: `data` on success, `message` and a stable `code` on error. A list returns `items` and `nextCursor`: pass `nextCursor` as `cursor` to read the next page. A list several zones hold may come back partial: it then names the zones it misses in `unavailableZones`.\n\nA request body with a field the endpoint doesn't define is refused with 400 `bad_request`, naming the field.\n\n## IDs\n\nEvery ID is `<kind>_[<zone>_]<ULID>`: a three-letter kind, then the zone code when the record belongs to one zone, then a ULID. A zone code is the zone's name without hyphens, so `de-fra-a` is `defraa`: `dvc_defraa_01JAYQ4T7Z9K3M5N8P2R6S0V1W`. IDs issued before these kinds keep their old prefix and no zone, and stay valid.\n\n| Kind | Code | Zoned | Old prefix |\n| ---- | ---- | ----- | ---------- |\n| account | `acc` | No |  |\n| API token | `tok` | No |  |\n| audit event | `aud` | No | `evt_` |\n| billing adjustment | `adj` | No |  |\n| data-access grant | `dag` | No |  |\n| device authority | `dca` | No | `auth_` |\n| automation | `aut` | Yes |  |\n| campaign | `cmp` | No | `cmpn_` |\n| capability | `cap` | Yes |  |\n| command | `cmd` | Yes |  |\n| credential | `crd` | Yes | `cred_` |\n| dashboard | `dsh` | Yes | `dash_` |\n| dashboard share link | `shr` | Yes |  |\n| device | `dvc` | Yes | `dev_` |\n| email dispatch | `eml` | No |  |\n| claim code | `enr` | Yes |  |\n| invite | `ivt` | No |  |\n| invoice | `inv` | No |  |\n| known problem | `kpb` | No |  |\n| known problem subscription | `kps` | No |  |\n| legal document | `lgl` | No | `doc_` |\n| member | `mbr` | No | `mem_` |\n| OAuth authorization code | `oac` | No |  |\n| OAuth grant | `ogr` | No |  |\n| OAuth token | `oat` | No | `otk_` |\n| one-time code | `otc` | No | `otp_` |\n| overage report | `ovr` | No |  |\n| team plan | `pln` | No | `plan_` |\n| push dispatch | `psh` | No |  |\n| push subscription | `psb` | No | `sub_` |\n| automation run | `run` | Yes |  |\n| scope | `scp` | Yes | `spc_` |\n| session | `ses` | No |  |\n| SLA credit | `slc` | No |  |\n| support ticket message | `tkm` | No |  |\n| support ticket | `tkt` | No |  |\n| stats digest | `dig` | No | `dgst_` |\n| Polar event | `pev` | No |  |\n| team | `tem` | No | `tm_` |\n| team event | `tev` | No |  |\n| uptime record | `upt` | No |  |\n| usage rollup | `usg` | No | `use_` |\n| team preference | `wks` | No |  |"
+    "description": "Every response is a JSON envelope: `data` on success, `message` and a stable `code` on error. A list returns `items` and `nextCursor`: pass `nextCursor` as `cursor` to read the next page. A list several zones hold may come back partial: it then names the zones it misses in `unavailableZones`.\n\nA request body with a field the endpoint doesn't define is refused with 400 `bad_request`, naming the field.\n\n## IDs\n\nEvery ID is `<kind>_[<zone>_]<ULID>`: a three-letter kind, then the zone code when the record belongs to one zone, then a ULID. A zone code is the zone's name without hyphens, so `de-fra-a` is `defraa`: `dvc_defraa_01JAYQ4T7Z9K3M5N8P2R6S0V1W`. IDs issued before these kinds keep their old prefix and no zone, and stay valid.\n\n| Kind | Code | Zoned | Old prefix |\n| ---- | ---- | ----- | ---------- |\n| account | `acc` | No |  |\n| API token | `tok` | No |  |\n| audit event | `aud` | No | `evt_` |\n| billing adjustment | `adj` | No |  |\n| data-access grant | `dag` | No |  |\n| device authority | `dca` | No | `auth_` |\n| automation | `aut` | Yes |  |\n| campaign | `cmp` | No | `cmpn_` |\n| capability | `cap` | Yes |  |\n| command | `cmd` | Yes |  |\n| credential | `crd` | Yes | `cred_` |\n| dashboard | `dsh` | Yes | `dash_` |\n| dashboard share link | `shr` | Yes |  |\n| device | `dvc` | Yes | `dev_` |\n| email dispatch | `eml` | No |  |\n| claim code | `enr` | Yes |  |\n| invite | `ivt` | No |  |\n| invoice | `inv` | No |  |\n| known problem | `kpb` | No |  |\n| known problem subscription | `kps` | No |  |\n| legal document | `lgl` | No | `doc_` |\n| member | `mbr` | No | `mem_` |\n| OAuth authorization code | `oac` | No |  |\n| OAuth grant | `ogr` | No |  |\n| OAuth token | `oat` | No | `otk_` |\n| one-time code | `otc` | No | `otp_` |\n| overage report | `ovr` | No |  |\n| team plan | `pln` | No | `plan_` |\n| price version move | `pvm` | No |  |\n| push dispatch | `psh` | No |  |\n| push subscription | `psb` | No | `sub_` |\n| automation run | `run` | Yes |  |\n| scope | `scp` | Yes | `spc_` |\n| session | `ses` | No |  |\n| SLA credit | `slc` | No |  |\n| support ticket message | `tkm` | No |  |\n| support ticket | `tkt` | No |  |\n| stats digest | `dig` | No | `dgst_` |\n| Polar event | `pev` | No |  |\n| team | `tem` | No | `tm_` |\n| team event | `tev` | No |  |\n| uptime record | `upt` | No |  |\n| usage rollup | `usg` | No | `use_` |\n| team preference | `wks` | No |  |"
   },
   "paths": {
     "/v1/teams/{teamId}/api-tokens/{tokenId}": {
@@ -1150,7 +1150,7 @@
             "name": "Idempotency-Key",
             "in": "header",
             "required": false,
-            "description": "A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours.",
+            "description": "A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets `409 idempotency_reply_withheld`, so read the resource or send a new key.",
             "schema": {
               "type": "string",
               "minLength": 1,
@@ -1794,7 +1794,7 @@
             "name": "Idempotency-Key",
             "in": "header",
             "required": false,
-            "description": "A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours.",
+            "description": "A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets `409 idempotency_reply_withheld`, so read the resource or send a new key.",
             "schema": {
               "type": "string",
               "minLength": 1,
@@ -3352,6 +3352,7 @@
         "operationId": "createAuthority",
         "x-qualithm-audience": "management",
         "summary": "Register a certificate authority",
+        "description": "`409` with `authority_limit` when the team already holds 20 active authorities; revoking one frees its slot.",
         "tags": [
           "Authorities"
         ],
@@ -3381,7 +3382,7 @@
             "name": "Idempotency-Key",
             "in": "header",
             "required": false,
-            "description": "A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours.",
+            "description": "A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets `409 idempotency_reply_withheld`, so read the resource or send a new key.",
             "schema": {
               "type": "string",
               "minLength": 1,
@@ -3753,7 +3754,7 @@
             "name": "Idempotency-Key",
             "in": "header",
             "required": false,
-            "description": "A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours.",
+            "description": "A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets `409 idempotency_reply_withheld`, so read the resource or send a new key.",
             "schema": {
               "type": "string",
               "minLength": 1,
@@ -4069,7 +4070,7 @@
             "name": "Idempotency-Key",
             "in": "header",
             "required": false,
-            "description": "A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours.",
+            "description": "A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets `409 idempotency_reply_withheld`, so read the resource or send a new key.",
             "schema": {
               "type": "string",
               "minLength": 1,
@@ -4365,7 +4366,7 @@
             "name": "tag",
             "in": "query",
             "required": false,
-            "description": "Only capabilities tagged this, or on a device tagged this",
+            "description": "Only capabilities tagged this, or on a device tagged this; a blank one is refused",
             "schema": {
               "type": "string"
             }
@@ -4374,7 +4375,7 @@
             "name": "key",
             "in": "query",
             "required": false,
-            "description": "Only capabilities with this key",
+            "description": "Only capabilities with this key; a blank one is refused",
             "schema": {
               "type": "string"
             }
@@ -4622,7 +4623,7 @@
             "name": "Idempotency-Key",
             "in": "header",
             "required": false,
-            "description": "A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours.",
+            "description": "A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets `409 idempotency_reply_withheld`, so read the resource or send a new key.",
             "schema": {
               "type": "string",
               "minLength": 1,
@@ -4856,7 +4857,7 @@
             "name": "Idempotency-Key",
             "in": "header",
             "required": false,
-            "description": "A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours.",
+            "description": "A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets `409 idempotency_reply_withheld`, so read the resource or send a new key.",
             "schema": {
               "type": "string",
               "minLength": 1,
@@ -5347,7 +5348,7 @@
             "name": "Idempotency-Key",
             "in": "header",
             "required": false,
-            "description": "A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours.",
+            "description": "A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets `409 idempotency_reply_withheld`, so read the resource or send a new key.",
             "schema": {
               "type": "string",
               "minLength": 1,
@@ -5704,7 +5705,7 @@
             "name": "Idempotency-Key",
             "in": "header",
             "required": false,
-            "description": "A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours.",
+            "description": "A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets `409 idempotency_reply_withheld`, so read the resource or send a new key.",
             "schema": {
               "type": "string",
               "minLength": 1,
@@ -5932,7 +5933,7 @@
             "name": "Idempotency-Key",
             "in": "header",
             "required": false,
-            "description": "A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours.",
+            "description": "A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets `409 idempotency_reply_withheld`, so read the resource or send a new key.",
             "schema": {
               "type": "string",
               "minLength": 1,
@@ -6025,7 +6026,7 @@
         "operationId": "streamEvents",
         "x-qualithm-audience": "management",
         "summary": "Stream the team's live events",
-        "description": "Each `device.state` and `automation.run` as it happens, with `sse:*` events that run the stream. The SSE `id:` field numbers one connection's events, restarts at 1 on each connection and carries no replay: a request with `Last-Event-ID` gets `sse:gap` right after `sse:open`, since events may have been missed, so re-read the state you show. Within 2 hours, at a point spread over the last 12 minutes, the stream sends `sse:rotate` and closes 30 seconds later; a revoked credential ends it with `sse:error`. Every stream ends with `sse:close`: reconnect.",
+        "description": "Each `device.state` and `automation.run` as it happens, with `sse:*` events that run the stream. The SSE `id:` field numbers one connection's events, restarts at 1 on each connection and carries no replay: a request with `Last-Event-ID` gets `sse:gap` right after `sse:open`, since events may have been missed, so re-read the state you show. Within 2 hours, at a point spread over the last 12 minutes, the stream sends `sse:rotate` and closes 30 seconds later; a revoked credential ends it with `sse:error`. Every stream ends with `sse:close`: reconnect. An account holds at most 10 open streams and a team 100 on each server; past either, or when the server is full, a new stream gets `429` with `event_streams_limited` and `Retry-After`: close a stream or retry then.",
         "tags": [
           "Events"
         ],
@@ -6361,7 +6362,7 @@
             "name": "Idempotency-Key",
             "in": "header",
             "required": false,
-            "description": "A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours.",
+            "description": "A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets `409 idempotency_reply_withheld`, so read the resource or send a new key.",
             "schema": {
               "type": "string",
               "minLength": 1,
@@ -6859,7 +6860,7 @@
             "name": "Idempotency-Key",
             "in": "header",
             "required": false,
-            "description": "A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours.",
+            "description": "A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets `409 idempotency_reply_withheld`, so read the resource or send a new key.",
             "schema": {
               "type": "string",
               "minLength": 1,
@@ -7726,7 +7727,7 @@
             "name": "Idempotency-Key",
             "in": "header",
             "required": false,
-            "description": "A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours.",
+            "description": "A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets `409 idempotency_reply_withheld`, so read the resource or send a new key.",
             "schema": {
               "type": "string",
               "minLength": 1,
@@ -8032,7 +8033,7 @@
             "name": "Idempotency-Key",
             "in": "header",
             "required": false,
-            "description": "A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours.",
+            "description": "A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets `409 idempotency_reply_withheld`, so read the resource or send a new key.",
             "schema": {
               "type": "string",
               "minLength": 1,
@@ -8250,7 +8251,7 @@
             "name": "Idempotency-Key",
             "in": "header",
             "required": false,
-            "description": "A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours.",
+            "description": "A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets `409 idempotency_reply_withheld`, so read the resource or send a new key.",
             "schema": {
               "type": "string",
               "minLength": 1,
@@ -9006,7 +9007,7 @@
         "operationId": "createWebhookDelivery",
         "x-qualithm-audience": "management",
         "summary": "Send a failed webhook step again",
-        "description": "Sends the same body with the same `qualithm-idempotency-key` to the step's current URL, on a fresh retry schedule. The step is `pending` until the delivery settles. A failed delivery can be sent again for 7 days; after that the answer is `gone`.",
+        "description": "Sends the same body with the same `webhook-id` to the step's current URL, on a fresh retry schedule. The step is `pending` until the delivery settles. A failed delivery can be sent again for 7 days; after that the answer is `gone`.",
         "tags": [
           "Automations"
         ],
@@ -9058,7 +9059,7 @@
             "name": "Idempotency-Key",
             "in": "header",
             "required": false,
-            "description": "A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours.",
+            "description": "A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets `409 idempotency_reply_withheld`, so read the resource or send a new key.",
             "schema": {
               "type": "string",
               "minLength": 1,
@@ -9399,7 +9400,7 @@
             "name": "Idempotency-Key",
             "in": "header",
             "required": false,
-            "description": "A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours.",
+            "description": "A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets `409 idempotency_reply_withheld`, so read the resource or send a new key.",
             "schema": {
               "type": "string",
               "minLength": 1,
@@ -9529,7 +9530,7 @@
             "name": "Idempotency-Key",
             "in": "header",
             "required": false,
-            "description": "A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours.",
+            "description": "A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets `409 idempotency_reply_withheld`, so read the resource or send a new key.",
             "schema": {
               "type": "string",
               "minLength": 1,
@@ -9646,7 +9647,7 @@
             "name": "Idempotency-Key",
             "in": "header",
             "required": false,
-            "description": "A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours.",
+            "description": "A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets `409 idempotency_reply_withheld`, so read the resource or send a new key.",
             "schema": {
               "type": "string",
               "minLength": 1,
@@ -9803,7 +9804,7 @@
             "name": "Idempotency-Key",
             "in": "header",
             "required": false,
-            "description": "A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours.",
+            "description": "A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets `409 idempotency_reply_withheld`, so read the resource or send a new key.",
             "schema": {
               "type": "string",
               "minLength": 1,
@@ -9910,7 +9911,7 @@
             "name": "Idempotency-Key",
             "in": "header",
             "required": false,
-            "description": "A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours.",
+            "description": "A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets `409 idempotency_reply_withheld`, so read the resource or send a new key.",
             "schema": {
               "type": "string",
               "minLength": 1,
@@ -10123,7 +10124,7 @@
             "name": "Idempotency-Key",
             "in": "header",
             "required": false,
-            "description": "A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours.",
+            "description": "A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets `409 idempotency_reply_withheld`, so read the resource or send a new key.",
             "schema": {
               "type": "string",
               "minLength": 1,
@@ -10236,7 +10237,7 @@
             "name": "Idempotency-Key",
             "in": "header",
             "required": false,
-            "description": "A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours.",
+            "description": "A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets `409 idempotency_reply_withheld`, so read the resource or send a new key.",
             "schema": {
               "type": "string",
               "minLength": 1,
@@ -10364,7 +10365,7 @@
             "name": "Idempotency-Key",
             "in": "header",
             "required": false,
-            "description": "A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours.",
+            "description": "A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets `409 idempotency_reply_withheld`, so read the resource or send a new key.",
             "schema": {
               "type": "string",
               "minLength": 1,
@@ -10431,6 +10432,107 @@
       }
     }
   },
+  "webhooks": {
+    "automationWebhook": {
+      "post": {
+        "operationId": "receiveAutomationWebhook",
+        "x-qualithm-audience": "management",
+        "summary": "An automation's outbound-webhook step",
+        "description": "What an automation's outbound-webhook step POSTs to its URL. Verify `webhook-signature` with any Standard Webhooks library, against the raw body, before acting on it.\n\nDelivery is at least once: up to 8 attempts within 24 h, the first at once and each later one after 10 s, 1 min, 5 min, 30 min, 2 h, 6 h, 12 h, each spread by up to a fifth either way. A timeout, a connection failure, 408, 429 and any 5xx are retried; a longer `Retry-After` is honoured. Any other answer ends the delivery. A failed step can be sent again with createWebhookDelivery, with the same `webhook-id`, so drop an id you have already processed.",
+        "tags": [
+          "Automations"
+        ],
+        "parameters": [
+          {
+            "name": "webhook-id",
+            "in": "header",
+            "required": true,
+            "description": "The delivery's id, `<runId>:<stepIndex>`: the same on every retry and redelivery. Drop a request whose id you have already processed.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "webhook-timestamp",
+            "in": "header",
+            "required": true,
+            "description": "This attempt's Unix time in seconds; refuse one far from your clock",
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+$"
+            }
+          },
+          {
+            "name": "webhook-signature",
+            "in": "header",
+            "required": true,
+            "description": "Space-separated `v1,<base64>` signatures: HMAC-SHA256 of `<webhook-id>.<webhook-timestamp>.<body>`, as Standard Webhooks defines. A `whsec_` secret keys it by its decoded bytes; any other secret by its UTF-8 bytes, so give a Standard Webhooks library `whsec_` and the secret's base64.",
+            "schema": {
+              "type": "string",
+              "pattern": "^v1,[A-Za-z0-9+/=]+( v1,[A-Za-z0-9+/=]+)*$"
+            }
+          },
+          {
+            "name": "qualithm-signature",
+            "in": "header",
+            "required": true,
+            "description": "Legacy: `t=<webhook-timestamp>,v1=<hex>`, HMAC-SHA256 of `<t>.<body>` keyed by the secret's UTF-8 bytes. Verify `webhook-signature` instead.",
+            "deprecated": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^t=\\d+,v1=[0-9a-f]{64}$"
+            }
+          },
+          {
+            "name": "qualithm-idempotency-key",
+            "in": "header",
+            "required": true,
+            "description": "Legacy: the same value as `webhook-id`",
+            "deprecated": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "user-agent",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "Qualithm-Webhook/1"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AutomationWebhookPayload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "408": {
+            "description": "Retried, honouring a longer `Retry-After`"
+          },
+          "429": {
+            "description": "Retried, honouring a longer `Retry-After`"
+          },
+          "2XX": {
+            "description": "Delivered; the body is read and discarded"
+          },
+          "5XX": {
+            "description": "Retried, honouring a longer `Retry-After`"
+          },
+          "default": {
+            "description": "Fails the delivery at once: any 3xx, as redirects are never followed, or other 4xx"
+          }
+        }
+      }
+    }
+  },
   "components": {
     "schemas": {
       "ApiErrorCode": {
@@ -10491,7 +10593,11 @@
           "device_limit",
           "route_not_found",
           "outcome_unknown",
-          "gone"
+          "gone",
+          "authority_limit",
+          "event_streams_limited",
+          "idempotency_reply_withheld",
+          "billing_shared"
         ],
         "description": "A stable machine code. Branch on it, never on `message`; decode an unknown value to a fallback."
       },
@@ -12744,6 +12850,76 @@
         ],
         "description": "What an automation would do with a reading. Nothing is run, recorded or counted."
       },
+      "AutomationWebhookPayload": {
+        "type": "object",
+        "properties": {
+          "trigger": {
+            "type": "object",
+            "properties": {
+              "deviceId": {
+                "description": "The device that set off the run",
+                "type": "string"
+              },
+              "scopeId": {
+                "description": "That device's scope",
+                "type": "string"
+              },
+              "topic": {
+                "description": "An event trigger's telemetry topic",
+                "type": "string"
+              },
+              "metrics": {
+                "description": "An event trigger's reading; empty for a connectivity trigger",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "number"
+                }
+              },
+              "state": {
+                "description": "A connectivity trigger's new state",
+                "type": "string",
+                "enum": [
+                  "online",
+                  "offline"
+                ]
+              },
+              "tick": {
+                "description": "The ISO 8601 time a schedule trigger fired for",
+                "type": "string"
+              },
+              "source": {
+                "description": "Set by a webhook trigger",
+                "type": "string",
+                "const": "webhook"
+              },
+              "body": {
+                "description": "The JSON object a webhook trigger was sent",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              }
+            },
+            "additionalProperties": {},
+            "description": "What started the run; its fields depend on the trigger's type"
+          },
+          "sentAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the delivery was queued; the same on every attempt and redelivery",
+            "example": "2026-10-26T09:30:00.000Z"
+          }
+        },
+        "required": [
+          "trigger",
+          "sentAt"
+        ],
+        "description": "The JSON body an automation's outbound-webhook step sends."
+      },
       "DashboardWidget": {
         "type": "object",
         "properties": {
@@ -13967,7 +14143,7 @@
             "example": "2026-10-26T09:30:00.000Z"
           },
           "expiresAt": {
-            "description": "When a command that waited for its offline device expires, or expired. Absent when it never waited",
+            "description": "When the command's window closes, or closed: set once it waited for its offline device, and on every `expired` command. Absent otherwise",
             "type": "string",
             "format": "date-time",
             "example": "2026-10-26T09:30:00.000Z"
@@ -14348,7 +14524,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "pattern": "^(?:acc_|tok_|aud_|evt_|adj_|dag_|dca_|auth_|aut_(?:defraa|sgsina|usnyca)_|aut_|cmp_|cmpn_|cap_(?:defraa|sgsina|usnyca)_|cap_|cmd_(?:defraa|sgsina|usnyca)_|cmd_|crd_(?:defraa|sgsina|usnyca)_|crd_|cred_|dsh_(?:defraa|sgsina|usnyca)_|dsh_|dash_|shr_(?:defraa|sgsina|usnyca)_|shr_|dvc_(?:defraa|sgsina|usnyca)_|dvc_|dev_|eml_|enr_(?:defraa|sgsina|usnyca)_|enr_|ivt_|inv_|kpb_|kps_|lgl_|doc_|mbr_|mem_|oac_|ogr_|oat_|otk_|otc_|otp_|ovr_|pln_|plan_|psh_|psb_|sub_|run_(?:defraa|sgsina|usnyca)_|run_|scp_(?:defraa|sgsina|usnyca)_|scp_|spc_|ses_|slc_|tkm_|tkt_|dig_|dgst_|pev_|tem_|tm_|tev_|upt_|usg_|use_|wks_)[0-9A-HJKMNP-TV-Z]{26}$",
+                "pattern": "^(?:acc_|tok_|aud_|evt_|adj_|dag_|dca_|auth_|aut_(?:defraa|sgsina|usnyca)_|aut_|cmp_|cmpn_|cap_(?:defraa|sgsina|usnyca)_|cap_|cmd_(?:defraa|sgsina|usnyca)_|cmd_|crd_(?:defraa|sgsina|usnyca)_|crd_|cred_|dsh_(?:defraa|sgsina|usnyca)_|dsh_|dash_|shr_(?:defraa|sgsina|usnyca)_|shr_|dvc_(?:defraa|sgsina|usnyca)_|dvc_|dev_|eml_|enr_(?:defraa|sgsina|usnyca)_|enr_|ivt_|inv_|kpb_|kps_|lgl_|doc_|mbr_|mem_|oac_|ogr_|oat_|otk_|otc_|otp_|ovr_|pln_|plan_|pvm_|psh_|psb_|sub_|run_(?:defraa|sgsina|usnyca)_|run_|scp_(?:defraa|sgsina|usnyca)_|scp_|spc_|ses_|slc_|tkm_|tkt_|dig_|dgst_|pev_|tem_|tm_|tev_|upt_|usg_|use_|wks_)[0-9A-HJKMNP-TV-Z]{26}$",
                 "description": "An ID of any kind: `<kind>_[<zone>_]<ULID>`",
                 "example": "dvc_defraa_01JAYQ4T7Z9K3M5N8P2R6S0V1W"
               },
@@ -14368,7 +14544,7 @@
           },
           "targetId": {
             "type": "string",
-            "pattern": "^(?:acc_|tok_|aud_|evt_|adj_|dag_|dca_|auth_|aut_(?:defraa|sgsina|usnyca)_|aut_|cmp_|cmpn_|cap_(?:defraa|sgsina|usnyca)_|cap_|cmd_(?:defraa|sgsina|usnyca)_|cmd_|crd_(?:defraa|sgsina|usnyca)_|crd_|cred_|dsh_(?:defraa|sgsina|usnyca)_|dsh_|dash_|shr_(?:defraa|sgsina|usnyca)_|shr_|dvc_(?:defraa|sgsina|usnyca)_|dvc_|dev_|eml_|enr_(?:defraa|sgsina|usnyca)_|enr_|ivt_|inv_|kpb_|kps_|lgl_|doc_|mbr_|mem_|oac_|ogr_|oat_|otk_|otc_|otp_|ovr_|pln_|plan_|psh_|psb_|sub_|run_(?:defraa|sgsina|usnyca)_|run_|scp_(?:defraa|sgsina|usnyca)_|scp_|spc_|ses_|slc_|tkm_|tkt_|dig_|dgst_|pev_|tem_|tm_|tev_|upt_|usg_|use_|wks_)[0-9A-HJKMNP-TV-Z]{26}$",
+            "pattern": "^(?:acc_|tok_|aud_|evt_|adj_|dag_|dca_|auth_|aut_(?:defraa|sgsina|usnyca)_|aut_|cmp_|cmpn_|cap_(?:defraa|sgsina|usnyca)_|cap_|cmd_(?:defraa|sgsina|usnyca)_|cmd_|crd_(?:defraa|sgsina|usnyca)_|crd_|cred_|dsh_(?:defraa|sgsina|usnyca)_|dsh_|dash_|shr_(?:defraa|sgsina|usnyca)_|shr_|dvc_(?:defraa|sgsina|usnyca)_|dvc_|dev_|eml_|enr_(?:defraa|sgsina|usnyca)_|enr_|ivt_|inv_|kpb_|kps_|lgl_|doc_|mbr_|mem_|oac_|ogr_|oat_|otk_|otc_|otp_|ovr_|pln_|plan_|pvm_|psh_|psb_|sub_|run_(?:defraa|sgsina|usnyca)_|run_|scp_(?:defraa|sgsina|usnyca)_|scp_|spc_|ses_|slc_|tkm_|tkt_|dig_|dgst_|pev_|tem_|tm_|tev_|upt_|usg_|use_|wks_)[0-9A-HJKMNP-TV-Z]{26}$",
             "description": "An ID of any kind: `<kind>_[<zone>_]<ULID>`",
             "example": "dvc_defraa_01JAYQ4T7Z9K3M5N8P2R6S0V1W"
           },
@@ -15538,6 +15714,78 @@
           "nextCursor"
         ]
       },
+      "SharedControl": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "switch"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "button"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "range"
+              },
+              "min": {
+                "type": "number"
+              },
+              "max": {
+                "type": "number"
+              },
+              "unit": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "min",
+              "max"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "choice"
+              },
+              "labels": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Each option's label, in option order"
+              }
+            },
+            "required": [
+              "kind",
+              "labels"
+            ]
+          }
+        ],
+        "description": "What a control widget's capability is, so its value can be shown: a switch, a button, a range with its bounds, or a choice with its labels"
+      },
       "GetAccountResponse": {
         "type": "object",
         "properties": {
@@ -16032,7 +16280,90 @@
               "widgets": {
                 "type": "array",
                 "items": {
-                  "$ref": "#/components/schemas/DashboardWidget"
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 128,
+                      "description": "Unique within the dashboard"
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "time-series",
+                        "gauge",
+                        "value",
+                        "control",
+                        "automation"
+                      ]
+                    },
+                    "title": {
+                      "type": "string",
+                      "maxLength": 128
+                    },
+                    "layout": {
+                      "type": "object",
+                      "properties": {
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        },
+                        "w": {
+                          "type": "number"
+                        },
+                        "h": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "y",
+                        "w",
+                        "h"
+                      ],
+                      "description": "Placement in grid cells: x and y not negative, w and h positive"
+                    },
+                    "source": {
+                      "type": "object",
+                      "properties": {
+                        "deviceId": {
+                          "type": "string"
+                        },
+                        "capability": {
+                          "type": "string"
+                        },
+                        "tag": {
+                          "type": "string"
+                        },
+                        "metric": {
+                          "type": "string"
+                        },
+                        "automationId": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "What the widget shows: an `automationId` for an automation widget, else a `deviceId` or a `capability`"
+                    },
+                    "options": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {}
+                    },
+                    "control": {
+                      "description": "Set on a control widget whose device's capability resolves",
+                      "$ref": "#/components/schemas/SharedControl"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "type",
+                    "layout",
+                    "source"
+                  ]
                 }
               }
             },

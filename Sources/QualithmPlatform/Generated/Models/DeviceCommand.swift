@@ -36,7 +36,7 @@ public struct DeviceCommand: Sendable, Codable, Hashable {
     public var lastError: String?
     /** UTC time, RFC 3339 */
     public var enqueuedAt: Date
-    /** When a command that waited for its offline device expires, or expired. Absent when it never waited */
+    /** When the command's window closes, or closed: set once it waited for its offline device, and on every `expired` command. Absent otherwise */
     public var expiresAt: Date?
     /** UTC time, RFC 3339 */
     public var settledAt: Date?
