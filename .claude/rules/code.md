@@ -45,5 +45,11 @@ Where `scripts/generate` exists, `Generated/` is the client it writes from `open
 script after a spec change, never edit the output by hand, and leave it outside the lint, coverage
 and error rules here.
 
-`.github/workflows/ci.yaml` is generated from `dx/ci-templates/` by `dx ci sync`; never edit it
-here. Required checks: `CI Required`, `PR Title`, `Decision Citations`.
+dx writes `AGENTS.md`, `CLAUDE.md`, `.claude/`, `.github/actions/refresh-pr/`,
+`.github/actions/report-scan-failure/`, `.github/images/`, and the workflows `audit.yaml`,
+`ci.yaml`, `pr-citations.yaml`, `refresh-pr.yaml`, `release.yaml`, `sync-branches.yaml` and
+`tag-on-release.yaml`: change the template in `qualithm/dx` and sync, never the copy here.
+`Sources/QualithmPlatform/Generated/` is written by this repo's own generator: change its input and
+run it again.
+
+Required checks: `CI Required`, `PR Title`, `Decision Citations`.
