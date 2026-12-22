@@ -118,8 +118,29 @@ struct PlatformClientTests {
     #expect(error.code == .nameTaken)
   }
 
+  @Test func knowsEveryCodeInTheSyncedSpec() throws {
+    struct Spec: Decodable {
+      struct Components: Decodable { let schemas: Schemas }
+      struct Schemas: Decodable {
+        let errorCode: ErrorCode
+        enum CodingKeys: String, CodingKey { case errorCode = "ApiErrorCode" }
+      }
+      struct ErrorCode: Decodable {
+        let codes: [String]
+        enum CodingKeys: String, CodingKey { case codes = "x-extensible-enum" }
+      }
+      let components: Components
+    }
+    let root = URL(filePath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+      .deletingLastPathComponent()
+    let spec = try JSONDecoder().decode(
+      Spec.self, from: Data(contentsOf: root.appending(path: "openapi.json")))
+    let codes = spec.components.schemas.errorCode.codes
+    #expect(!codes.isEmpty)
+    #expect(codes.filter { PlatformErrorCode(code: $0) == .unknown } == [])
+  }
+
   @Test func mapsWireCodes() {
-    #expect(PlatformErrorCode.allCases.count == 29)
     #expect(PlatformErrorCode(code: "idempotency_in_flight") == .idempotencyInFlight)
     #expect(PlatformErrorCode(code: "something_new") == .unknown)
   }
