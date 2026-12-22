@@ -176,7 +176,7 @@ open class AutomationsAPI {
     /**
      Send a failed webhook step again
      - POST /v1/teams/{teamId}/automations/{automationId}/runs/{runId}/webhook-deliveries
-     - Sends the same body with the same `webhook-id` to the step's current URL, on a fresh retry schedule. The step is `pending` until the delivery settles. A failed delivery can be sent again for 7 days; after that the answer is `gone`.
+     - Sends the same body with the same `webhook-id` to the step's current URL, on a fresh retry schedule. The step is `pending` until the delivery settles. A failed delivery can be sent again for 7 days. A team can have 2,000 failed deliveries kept; while it does, another that fails is not kept. The answer for one that is no longer kept, or never was, is `gone`.
      - Bearer Token:
        - type: http
        - name: apiToken
