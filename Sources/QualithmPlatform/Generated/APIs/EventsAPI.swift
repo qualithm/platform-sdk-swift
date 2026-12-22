@@ -24,7 +24,7 @@ open class EventsAPI {
     /**
      Stream the team's live events
      - GET /v1/teams/{teamId}/events
-     - Each `device.state` and `automation.run` as it happens, with `sse:*` events that run the stream. The SSE `id:` field numbers one connection's events, restarts at 1 on each connection and carries no replay: a request with `Last-Event-ID` gets `sse:gap` right after `sse:open`, since events may have been missed, so re-read the state you show. Within 2 hours, at a point spread over the last 12 minutes, the stream sends `sse:rotate` and closes 30 seconds later; a revoked credential ends it with `sse:error`. Every stream ends with `sse:close`: reconnect.
+     - Each `device.state` and `automation.run` as it happens, with `sse:*` events that run the stream. The SSE `id:` field numbers one connection's events, restarts at 1 on each connection and carries no replay: a request with `Last-Event-ID` gets `sse:gap` right after `sse:open`, since events may have been missed, so re-read the state you show. Within 2 hours, at a point spread over the last 12 minutes, the stream sends `sse:rotate` and closes 30 seconds later; a revoked credential ends it with `sse:error`. Every stream ends with `sse:close`: reconnect. An account holds at most 10 open streams and a team 100 on each server; past either, or when the server is full, a new stream gets `429` with `event_streams_limited` and `Retry-After`: close a stream or retry then.
      - Bearer Token:
        - type: http
        - name: apiToken

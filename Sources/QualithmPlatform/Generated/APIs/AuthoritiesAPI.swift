@@ -15,7 +15,7 @@ open class AuthoritiesAPI {
      
      - parameter teamId: (path) The team the request acts on 
      - parameter createAuthorityRequest: (body)  
-     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: CreateAuthorityResponse
      */
@@ -26,13 +26,14 @@ open class AuthoritiesAPI {
     /**
      Register a certificate authority
      - POST /v1/teams/{teamId}/authorities
+     - `409` with `authority_limit` when the team already holds 20 active authorities; revoking one frees its slot.
      - Bearer Token:
        - type: http
        - name: apiToken
      - responseHeaders: [Request-Id(String), RateLimit(String), RateLimit-Policy(String)]
      - parameter teamId: (path) The team the request acts on 
      - parameter createAuthorityRequest: (body)  
-     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     - parameter idempotencyKey: (header) A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<CreateAuthorityResponse> 
      */
