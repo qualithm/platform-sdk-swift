@@ -42,7 +42,7 @@ open class TelemetryAPI {
      - parameter bucketSeconds: (query) Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)
      - parameter bucket: (query) Deprecated: use &#x60;bucketSeconds&#x60;, which this is the old name of. (optional)
      - parameter agg: (query) Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)
-     - parameter fill: (query) &#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)
+     - parameter fill: (query) &#x60;locf&#x60; fills empty buckets: &#x60;count&#x60; and &#x60;sum&#x60; with 0, and &#x60;avg&#x60;, &#x60;min&#x60;, &#x60;max&#x60; and &#x60;last&#x60; with the last value before them. &#x60;delta&#x60; and &#x60;rate&#x60; stay null. Omit it to leave empty buckets out. (optional)
      - parameter limit: (query) Items per page, 1 to 5000. Default 50. (optional)
      - parameter cursor: (query) A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      - parameter apiConfiguration: The configuration for the http request.
@@ -68,7 +68,7 @@ open class TelemetryAPI {
      - parameter bucketSeconds: (query) Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)
      - parameter bucket: (query) Deprecated: use &#x60;bucketSeconds&#x60;, which this is the old name of. (optional)
      - parameter agg: (query) Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)
-     - parameter fill: (query) &#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)
+     - parameter fill: (query) &#x60;locf&#x60; fills empty buckets: &#x60;count&#x60; and &#x60;sum&#x60; with 0, and &#x60;avg&#x60;, &#x60;min&#x60;, &#x60;max&#x60; and &#x60;last&#x60; with the last value before them. &#x60;delta&#x60; and &#x60;rate&#x60; stay null. Omit it to leave empty buckets out. (optional)
      - parameter limit: (query) Items per page, 1 to 5000. Default 50. (optional)
      - parameter cursor: (query) A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      - parameter apiConfiguration: The configuration for the http request.
