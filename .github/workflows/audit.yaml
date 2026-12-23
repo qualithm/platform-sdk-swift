@@ -64,11 +64,25 @@ jobs:
       # SwiftPM has no advisory database of its own; OSV covers Swift packages
       # through GitHub's advisories. It reads every committed Package.resolved:
       # the package's own, and an app's inside its generated .xcodeproj. A
-      # repo with no resolved dependencies has nothing to scan and passes.
+      # repo with no resolved dependencies has nothing to scan and passes. A failed scan reruns
+      # with --format json, and the issue takes the highest finding's severity; one that couldn't
+      # run is high (qualithm/pm#3962).
       - name: OSV scan of the resolved Swift packages
         id: scan
         continue-on-error: true
         run: |
+          # Writes the highest finding's severity from osv-scanner's --format json report, by the CVSS
+          # score of each advisory group: an unscored one is high.
+          write_severity() {
+            local level
+            level="$(jq -r '
+              def rank: (tonumber? // null) as $s
+                | if $s == null then 3 elif $s >= 9 then 4 elif $s >= 7 then 3 elif $s >= 4 then 2
+                  else 1 end;
+              [.results[]?.packages[]?.groups[]? | (.max_severity // "" | tostring | rank)] | max // 3
+              | ["high", "low", "medium", "high", "critical"][.]' "$1" 2>/dev/null)" || level=high
+            echo "severity=${level:-high}" >> "$GITHUB_OUTPUT"
+          }
           mapfile -t lockfiles < <(git ls-files '*Package.resolved')
           if [ "${#lockfiles[@]}" -eq 0 ]; then
             echo "no Package.resolved committed; nothing to scan"
@@ -76,13 +90,18 @@ jobs:
           fi
           args=()
           for f in "${lockfiles[@]}"; do args+=(--lockfile "$f"); done
-          "$RUNNER_TEMP/osv-scanner" scan source "${args[@]}"
+          "$RUNNER_TEMP/osv-scanner" scan source "${args[@]}" && exit 0
+          "$RUNNER_TEMP/osv-scanner" scan source --format json "${args[@]}" \
+            > "$RUNNER_TEMP/osv.json" 2>/dev/null || true
+          write_severity "$RUNNER_TEMP/osv.json"
+          exit 1
       - name: Report failure
         if: github.event_name != 'pull_request' && (steps.scan.outcome == 'failure')
         uses: ./.github/actions/report-scan-failure
         with:
           mode: report
           title: "${{ github.event.repository.name }}: osv-scanner found an advisory"
+          severity: ${{ steps.scan.outputs.severity }}
           github-token: ${{ steps.app-token.outputs.token }}
       - name: Resolve stale failure issue
         if:
