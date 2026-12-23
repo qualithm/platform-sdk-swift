@@ -24,7 +24,7 @@ open class TeamsAPI {
     /**
      Delete the team with its scopes, devices and memberships
      - DELETE /v1/teams/{teamId}
-     - Every device credential of the team is revoked, and its devices' live sessions end. A paid plan's subscription ends at once, with no refund for the period already paid; when billing can't end it, the team is not deleted and the call fails with `failed_dependency` (424), so it can be retried.
+     - Every API token and device credential of the team is revoked, its devices' live sessions end, and its automations, webhook triggers and pending enrollments stop in every zone. A paid plan's subscription ends at once, with no refund for the period already paid; when billing can't end it, the team is not deleted and the call fails with `failed_dependency` (424), so it can be retried.
      - Bearer Token:
        - type: http
        - name: apiToken
