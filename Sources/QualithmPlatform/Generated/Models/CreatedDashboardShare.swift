@@ -18,13 +18,16 @@ public struct CreatedDashboardShare: Sendable, Codable, Hashable {
     public var dashboardId: String
     /** UTC time, RFC 3339 */
     public var createdAt: Date
+    /** The sites allowed to embed the dashboard; empty for none */
+    public var embedOrigins: [String]
     /** The share token, sent as `Authorization: Share <token>`; shown once, never retrievable again */
     public var token: String
 
-    public init(id: String, dashboardId: String, createdAt: Date, token: String) {
+    public init(id: String, dashboardId: String, createdAt: Date, embedOrigins: [String], token: String) {
         self.id = id
         self.dashboardId = dashboardId
         self.createdAt = createdAt
+        self.embedOrigins = embedOrigins
         self.token = token
     }
 
@@ -32,6 +35,7 @@ public struct CreatedDashboardShare: Sendable, Codable, Hashable {
         case id
         case dashboardId
         case createdAt
+        case embedOrigins
         case token
     }
 
@@ -42,6 +46,7 @@ public struct CreatedDashboardShare: Sendable, Codable, Hashable {
         try container.encode(id, forKey: .id)
         try container.encode(dashboardId, forKey: .dashboardId)
         try container.encode(createdAt, forKey: .createdAt)
+        try container.encode(embedOrigins, forKey: .embedOrigins)
         try container.encode(token, forKey: .token)
     }
 }

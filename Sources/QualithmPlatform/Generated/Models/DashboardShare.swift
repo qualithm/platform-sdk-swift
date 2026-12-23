@@ -21,12 +21,15 @@ public struct DashboardShare: Sendable, Codable, Hashable {
     public var createdBy: String?
     /** UTC time, RFC 3339 */
     public var createdAt: Date
+    /** The sites allowed to embed the dashboard; empty for none */
+    public var embedOrigins: [String]
 
-    public init(id: String, dashboardId: String, createdBy: String?, createdAt: Date) {
+    public init(id: String, dashboardId: String, createdBy: String?, createdAt: Date, embedOrigins: [String]) {
         self.id = id
         self.dashboardId = dashboardId
         self.createdBy = createdBy
         self.createdAt = createdAt
+        self.embedOrigins = embedOrigins
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -34,6 +37,7 @@ public struct DashboardShare: Sendable, Codable, Hashable {
         case dashboardId
         case createdBy
         case createdAt
+        case embedOrigins
     }
 
     // Encodable protocol methods
@@ -44,6 +48,7 @@ public struct DashboardShare: Sendable, Codable, Hashable {
         try container.encode(dashboardId, forKey: .dashboardId)
         try container.encode(createdBy, forKey: .createdBy)
         try container.encode(createdAt, forKey: .createdAt)
+        try container.encode(embedOrigins, forKey: .embedOrigins)
     }
 }
 
