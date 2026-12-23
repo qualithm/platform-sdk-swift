@@ -479,6 +479,47 @@ open class DashboardsAPI {
     }
 
     /**
+     Read which sites may embed a shared dashboard
+     
+     - parameter shareId: (path) A dashboard share link ID: &#x60;shr_&lt;zone&gt;_…&#x60; 
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: GetSharedEmbedResponse
+     */
+    open class func getSharedEmbed(shareId: String, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) async throws(ErrorResponse) -> GetSharedEmbedResponse {
+        return try await getSharedEmbedWithRequestBuilder(shareId: shareId, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Read which sites may embed a shared dashboard
+     - GET /v1/shared/embeds/{shareId}
+     - Answers `share_not_found` alike for an unknown or revoked link, one no site may embed and a team whose plan doesn't include embedding.
+     - responseHeaders: [Request-Id(String), RateLimit(String), RateLimit-Policy(String)]
+     - parameter shareId: (path) A dashboard share link ID: &#x60;shr_&lt;zone&gt;_…&#x60; 
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<GetSharedEmbedResponse> 
+     */
+    open class func getSharedEmbedWithRequestBuilder(shareId: String, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) -> RequestBuilder<GetSharedEmbedResponse> {
+        var localVariablePath = "/v1/shared/embeds/{shareId}"
+        let shareIdPreEscape = "\(APIHelper.mapValueToPathItem(shareId))"
+        let shareIdPostEscape = shareIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{shareId}", with: shareIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetSharedEmbedResponse>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: false, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      List the team's dashboards
      
      - parameter teamId: (path) The team the request acts on 
@@ -619,6 +660,57 @@ open class DashboardsAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<UpdateDashboardResponse>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
+     Set the sites that may embed a shared dashboard
+     
+     - parameter teamId: (path) The team the request acts on 
+     - parameter dashboardId: (path) A dashboard ID: &#x60;dsh_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dash_…&#x60; 
+     - parameter updateDashboardShareRequest: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: UpdateDashboardShareResponse
+     */
+    open class func updateDashboardShare(teamId: String, dashboardId: String, updateDashboardShareRequest: UpdateDashboardShareRequest, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) async throws(ErrorResponse) -> UpdateDashboardShareResponse {
+        return try await updateDashboardShareWithRequestBuilder(teamId: teamId, dashboardId: dashboardId, updateDashboardShareRequest: updateDashboardShareRequest, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Set the sites that may embed a shared dashboard
+     - PATCH /v1/teams/{teamId}/dashboards/{dashboardId}/share
+     - Replaces the list on the live share link. An empty list stops every site from embedding it; the link itself keeps working.
+     - Bearer Token:
+       - type: http
+       - name: apiToken
+     - responseHeaders: [Request-Id(String), RateLimit(String), RateLimit-Policy(String)]
+     - parameter teamId: (path) The team the request acts on 
+     - parameter dashboardId: (path) A dashboard ID: &#x60;dsh_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dash_…&#x60; 
+     - parameter updateDashboardShareRequest: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<UpdateDashboardShareResponse> 
+     */
+    open class func updateDashboardShareWithRequestBuilder(teamId: String, dashboardId: String, updateDashboardShareRequest: UpdateDashboardShareRequest, apiConfiguration: QualithmPlatformAPIConfiguration = QualithmPlatformAPIConfiguration.shared) -> RequestBuilder<UpdateDashboardShareResponse> {
+        var localVariablePath = "/v1/teams/{teamId}/dashboards/{dashboardId}/share"
+        let teamIdPreEscape = "\(APIHelper.mapValueToPathItem(teamId))"
+        let teamIdPostEscape = teamIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{teamId}", with: teamIdPostEscape, options: .literal, range: nil)
+        let dashboardIdPreEscape = "\(APIHelper.mapValueToPathItem(dashboardId))"
+        let dashboardIdPostEscape = dashboardIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{dashboardId}", with: dashboardIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateDashboardShareRequest, codableHelper: apiConfiguration.codableHelper)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<UpdateDashboardShareResponse>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }

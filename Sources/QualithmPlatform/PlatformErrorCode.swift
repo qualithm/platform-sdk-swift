@@ -47,6 +47,7 @@ public enum PlatformErrorCode: String, Sendable, Equatable, Hashable, CaseIterab
   case payloadTooLarge = "payload_too_large"
   case roleNeedsPlan = "role_needs_plan"
   case shareNeedsPlan = "share_needs_plan"
+  case embedNeedsPlan = "embed_needs_plan"
   case shareNotFound = "share_not_found"
   case shareStreamsLimited = "share_streams_limited"
   case zoneTimeout = "zone_timeout"
