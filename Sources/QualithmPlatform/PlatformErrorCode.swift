@@ -33,6 +33,7 @@ public enum PlatformErrorCode: String, Sendable, Equatable, Hashable, CaseIterab
   case inviteEmailMismatch = "invite_email_mismatch"
   case emailDisposable = "email_disposable"
   case teamWriteLimited = "team_write_limited"
+  case teamReadLimited = "team_read_limited"
   case invoiceBillingDetailsMissing = "invoice_billing_details_missing"
   case invoiceUnpaid = "invoice_unpaid"
   case methodNotAllowed = "method_not_allowed"
