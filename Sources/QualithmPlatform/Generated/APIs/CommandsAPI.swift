@@ -27,6 +27,7 @@ open class CommandsAPI {
     /**
      Send a command to a device
      - POST /v1/teams/{teamId}/devices/{deviceId}/commands
+     - Queues the command; it is sent at once, or when an offline device reconnects within its window. A device gets its commands one at a time, in the order they were queued: each goes once every earlier one was sent, failed or expired. When the service restarts, is overloaded or has a fault, a later one can still go first, so don't rely on the order alone for safety. A team can have 90 commands waiting on a plan that limits connected devices, and 2,000 on any other; past that a new one gets `429` with `device_commands_limited` and `Retry-After`. A repeat of a `dedupKey` already queued is never refused for it.
      - Bearer Token:
        - type: http
        - name: apiToken
