@@ -17,7 +17,7 @@ public struct HealthStatus: Sendable, Codable, Hashable {
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var status: Status
-    /** The first subsystem that failed its probe; set only when `down` */
+    /** The first subsystem that is down; set only when `down` */
     public var subsystem: HealthSubsystem?
 
     public init(status: Status, subsystem: HealthSubsystem? = nil) {
