@@ -21,7 +21,7 @@ public struct CreateAutomationRunResponseData: Sendable, Codable, Hashable {
     public static let idRule = StringRule(minLength: nil, maxLength: nil, pattern: "^(?:run_(?:defraa|sgsina|usnyca)_|run_)[0-9A-HJKMNP-TV-Z]{26}$")
     /** The queued run's id */
     public var id: String
-    /** `pending` when queued: the run's own URL has its current status */
+    /** `pending` when queued: the run's own URL has its current status. `limited` when a webhook started it after the team used its month's runs, so it won't run */
     public var status: Status
 
     public init(id: String, status: Status) {
