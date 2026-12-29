@@ -8,13 +8,13 @@
 
 import Foundation
 
-/** A name, and either a zone or a parent */
+/** A name, with a zone for a top-level scope or a parent for a child */
 public struct CreateScopeRequest: Sendable, Codable, Hashable {
 
     public static let parentIdRule = StringRule(minLength: nil, maxLength: nil, pattern: "^(?:scp_(?:defraa|sgsina|usnyca)_|scp_|spc_)[0-9A-HJKMNP-TV-Z]{26}$")
     /** 2 to 64 characters. Starts with a letter, then letters, digits, spaces, and single `.`, `'` or `-` inside a word */
     public var name: String
-    /** Required for a top-level scope; a child takes its parent's zone */
+    /** Where a top-level scope's devices connect and their data is kept. Without one, it gets the open zone nearest the caller, the first `GET /v1/zones` lists. A child takes its parent's zone */
     public var zone: ZoneId?
     /** The parent scope; absent for a top-level scope */
     public var parentId: String?
