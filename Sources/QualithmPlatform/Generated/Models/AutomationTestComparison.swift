@@ -29,14 +29,17 @@ public struct AutomationTestComparison: Sendable, Codable, Hashable {
     /** The reading's value; null when the reading lacks the metric */
     public var actual: Double?
     public var passed: Bool
+    /** Set when the reading passes but the automation would not fire: it runs once per breach, and this device's breach is still open. It fires again after a reading that doesn't pass. */
+    public var breachOpen: Bool?
 
-    public init(index: Int64?, metric: String, op: Op, expected: Double, actual: Double?, passed: Bool) {
+    public init(index: Int64?, metric: String, op: Op, expected: Double, actual: Double?, passed: Bool, breachOpen: Bool? = nil) {
         self.index = index
         self.metric = metric
         self.op = op
         self.expected = expected
         self.actual = actual
         self.passed = passed
+        self.breachOpen = breachOpen
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -46,6 +49,7 @@ public struct AutomationTestComparison: Sendable, Codable, Hashable {
         case expected
         case actual
         case passed
+        case breachOpen
     }
 
     // Encodable protocol methods
@@ -58,6 +62,7 @@ public struct AutomationTestComparison: Sendable, Codable, Hashable {
         try container.encode(expected, forKey: .expected)
         try container.encode(actual, forKey: .actual)
         try container.encode(passed, forKey: .passed)
+        try container.encodeIfPresent(breachOpen, forKey: .breachOpen)
     }
 }
 
