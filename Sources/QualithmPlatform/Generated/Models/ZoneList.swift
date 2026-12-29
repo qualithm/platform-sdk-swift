@@ -13,7 +13,7 @@ public struct ZoneList: Sendable, Codable, Hashable {
 
     /** The global API host */
     public var api: String
-    /** Every zone, open zones first */
+    /** Every zone: open zones first, nearest to the caller first. A scope created without a zone gets the first open one */
     public var zones: [Zone]
 
     public init(api: String, zones: [Zone]) {
