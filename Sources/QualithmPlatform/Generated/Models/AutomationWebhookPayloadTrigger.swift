@@ -24,7 +24,7 @@ public struct AutomationWebhookPayloadTrigger: Sendable, Codable, Hashable {
     public var deviceId: String?
     /** That device's scope */
     public var scopeId: String?
-    /** An event trigger's telemetry topic */
+    /** The topic the device published on, for an event trigger: `telemetry`, or `command/<capability>` for its response to a command */
     public var topic: String?
     /** An event trigger's reading; empty for a connectivity trigger */
     public var metrics: [String: Double]?
