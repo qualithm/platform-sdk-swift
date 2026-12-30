@@ -26,8 +26,10 @@ public struct Dashboard: Sendable, Codable, Hashable {
     public var createdAt: Date
     /** UTC time, RFC 3339 */
     public var updatedAt: Date
+    /** Whether it has a share link; on a plan without sharing the link is kept but doesn't open */
+    public var shared: Bool
 
-    public init(id: String, teamId: String, scopeId: String?, scopeName: String?, name: String, payload: [DashboardWidget], createdAt: Date, updatedAt: Date) {
+    public init(id: String, teamId: String, scopeId: String?, scopeName: String?, name: String, payload: [DashboardWidget], createdAt: Date, updatedAt: Date, shared: Bool) {
         self.id = id
         self.teamId = teamId
         self.scopeId = scopeId
@@ -36,6 +38,7 @@ public struct Dashboard: Sendable, Codable, Hashable {
         self.payload = payload
         self.createdAt = createdAt
         self.updatedAt = updatedAt
+        self.shared = shared
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -47,6 +50,7 @@ public struct Dashboard: Sendable, Codable, Hashable {
         case payload
         case createdAt
         case updatedAt
+        case shared
     }
 
     // Encodable protocol methods
@@ -61,6 +65,7 @@ public struct Dashboard: Sendable, Codable, Hashable {
         try container.encode(payload, forKey: .payload)
         try container.encode(createdAt, forKey: .createdAt)
         try container.encode(updatedAt, forKey: .updatedAt)
+        try container.encode(shared, forKey: .shared)
     }
 }
 
