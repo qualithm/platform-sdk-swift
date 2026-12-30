@@ -19,12 +19,15 @@ public struct GetSharedDashboardValuesResponseDataDevicesInner: Sendable, Codabl
     public var lastSeenAt: Date
     /** The latest value of each metric the dashboard's widgets read */
     public var metrics: [String: Double]
+    /** Values reported shortly before the latest reading, which left them out, by metric. `metrics` never holds them. Each is kept until it is as old as the silence that marks a device offline; a stream sends nothing when that happens, so drop it by its `reportedAt` */
+    public var olderMetrics: [String: DeviceStateOlderMetricsValue]?
 
-    public init(deviceId: String, online: Bool, lastSeenAt: Date, metrics: [String: Double]) {
+    public init(deviceId: String, online: Bool, lastSeenAt: Date, metrics: [String: Double], olderMetrics: [String: DeviceStateOlderMetricsValue]? = nil) {
         self.deviceId = deviceId
         self.online = online
         self.lastSeenAt = lastSeenAt
         self.metrics = metrics
+        self.olderMetrics = olderMetrics
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -32,6 +35,7 @@ public struct GetSharedDashboardValuesResponseDataDevicesInner: Sendable, Codabl
         case online
         case lastSeenAt
         case metrics
+        case olderMetrics
     }
 
     // Encodable protocol methods
@@ -42,6 +46,7 @@ public struct GetSharedDashboardValuesResponseDataDevicesInner: Sendable, Codabl
         try container.encode(online, forKey: .online)
         try container.encode(lastSeenAt, forKey: .lastSeenAt)
         try container.encode(metrics, forKey: .metrics)
+        try container.encodeIfPresent(olderMetrics, forKey: .olderMetrics)
     }
 }
 

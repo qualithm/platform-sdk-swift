@@ -18,14 +18,17 @@ public struct SharedDeviceStateChange: Sendable, Codable, Hashable {
     public var online: Bool
     /** When the device was last seen. Present while `online` is true */
     public var lastSeenAt: Date?
-    /** Newest value of each metric the dashboard's widgets read. Present while `online` is true */
+    /** The latest reading's value of each metric the dashboard's widgets read. Present while `online` is true */
     public var metrics: [String: Double]?
+    /** Values reported shortly before the latest reading, which left them out, by metric. `metrics` never holds them. Each is kept until it is as old as the silence that marks a device offline; a stream sends nothing when that happens, so drop it by its `reportedAt` */
+    public var olderMetrics: [String: DeviceStateOlderMetricsValue]?
 
-    public init(deviceId: String, online: Bool, lastSeenAt: Date? = nil, metrics: [String: Double]? = nil) {
+    public init(deviceId: String, online: Bool, lastSeenAt: Date? = nil, metrics: [String: Double]? = nil, olderMetrics: [String: DeviceStateOlderMetricsValue]? = nil) {
         self.deviceId = deviceId
         self.online = online
         self.lastSeenAt = lastSeenAt
         self.metrics = metrics
+        self.olderMetrics = olderMetrics
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -33,6 +36,7 @@ public struct SharedDeviceStateChange: Sendable, Codable, Hashable {
         case online
         case lastSeenAt
         case metrics
+        case olderMetrics
     }
 
     // Encodable protocol methods
@@ -43,6 +47,7 @@ public struct SharedDeviceStateChange: Sendable, Codable, Hashable {
         try container.encode(online, forKey: .online)
         try container.encodeIfPresent(lastSeenAt, forKey: .lastSeenAt)
         try container.encodeIfPresent(metrics, forKey: .metrics)
+        try container.encodeIfPresent(olderMetrics, forKey: .olderMetrics)
     }
 }
 
