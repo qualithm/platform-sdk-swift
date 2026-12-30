@@ -20,16 +20,19 @@ public struct DeviceState: Sendable, Codable, Hashable {
     public var online: Bool
     /** When the device was last seen */
     public var lastSeenAt: Date
-    /** The device's current metrics */
+    /** The metrics of the device's latest reading */
     public var metrics: [String: Double]
+    /** Values reported shortly before the latest reading, which left them out, by metric. `metrics` never holds them. Each is kept until it is as old as the silence that marks a device offline; a stream sends nothing when that happens, so drop it by its `reportedAt` */
+    public var olderMetrics: [String: DeviceStateOlderMetricsValue]?
     public var primary: DeviceStatePrimary?
 
-    public init(deviceId: String, scopeId: String, online: Bool, lastSeenAt: Date, metrics: [String: Double], primary: DeviceStatePrimary?) {
+    public init(deviceId: String, scopeId: String, online: Bool, lastSeenAt: Date, metrics: [String: Double], olderMetrics: [String: DeviceStateOlderMetricsValue]? = nil, primary: DeviceStatePrimary?) {
         self.deviceId = deviceId
         self.scopeId = scopeId
         self.online = online
         self.lastSeenAt = lastSeenAt
         self.metrics = metrics
+        self.olderMetrics = olderMetrics
         self.primary = primary
     }
 
@@ -39,6 +42,7 @@ public struct DeviceState: Sendable, Codable, Hashable {
         case online
         case lastSeenAt
         case metrics
+        case olderMetrics
         case primary
     }
 
@@ -51,6 +55,7 @@ public struct DeviceState: Sendable, Codable, Hashable {
         try container.encode(online, forKey: .online)
         try container.encode(lastSeenAt, forKey: .lastSeenAt)
         try container.encode(metrics, forKey: .metrics)
+        try container.encodeIfPresent(olderMetrics, forKey: .olderMetrics)
         try container.encode(primary, forKey: .primary)
     }
 }
