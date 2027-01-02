@@ -32,7 +32,7 @@ what it can't.
 - Swift Testing or XCTest, whichever the repo already uses, with test names that state the
   behaviour. Assert a thrown error's case (`#expect(throws:)` or `XCTAssertThrowsError`).
 - A behaviour change carries tests that cover its new lines (`dx coverage patch` checks them after
-  the coverage step).
+  the coverage step). Update the README and docs text the change makes wrong.
 
 ## Dependencies
 

@@ -25,8 +25,8 @@ permissions:
 # image of SWIFT_VERSION, and the macOS job selects Xcode XCODE_VERSION, which
 # ships the same Swift. dx config check holds every Swift template to both.
 env:
-  SWIFT_VERSION: "6.4.2"
-  XCODE_VERSION: "27.2"
+  SWIFT_VERSION: "6.4.4"
+  XCODE_VERSION: "27.3"
 
 jobs:
   changes:
@@ -205,7 +205,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     container:
-      image: swift:6.4.2-noble@sha256:23d9b28ad97fb1cf1999edc3a0cb265ee915ed42299a9344e7173d5a6d2b05f4
+      image: swift:6.4.4-noble@sha256:bebbd782deedca01bba833c13bc9c59fdedfe021d6ef297d257e2ea316998a64
     # The container runs steps under sh, and its root user doesn't own the
     # runner's checkout, so git refuses it. bash and safe.directory make the
     # steps behave as they do on a runner.
@@ -236,7 +236,7 @@ jobs:
       id-token: write
     timeout-minutes: 30
     container:
-      image: swift:6.4.2-noble@sha256:23d9b28ad97fb1cf1999edc3a0cb265ee915ed42299a9344e7173d5a6d2b05f4
+      image: swift:6.4.4-noble@sha256:bebbd782deedca01bba833c13bc9c59fdedfe021d6ef297d257e2ea316998a64
     # The container runs steps under sh, and its root user doesn't own the
     # runner's checkout, so git refuses it. bash and safe.directory make the
     # steps behave as they do on a runner.
@@ -505,7 +505,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     container:
-      image: swift:6.4.2-noble@sha256:23d9b28ad97fb1cf1999edc3a0cb265ee915ed42299a9344e7173d5a6d2b05f4
+      image: swift:6.4.4-noble@sha256:bebbd782deedca01bba833c13bc9c59fdedfe021d6ef297d257e2ea316998a64
     defaults:
       run:
         shell: bash
